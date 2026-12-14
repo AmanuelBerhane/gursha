@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Class Reports — Gursha English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/gursha.css" />
+    <script defer src="/static/js/gursha-data.js"></script>
+    <script defer src="/static/js/gursha-app.js"></script>
+  </head>
+  <body data-page="teacher-reports">
+    <header class="portal-switcher" aria-label="Pages navigation">
+      <div class="portal-switcher__inner">
+        <div class="portal-switcher__tabs">
+          <span class="portal-switcher__label">Gursha Pages:</span>
+          <a href="/templates/login.html" class="switcher-btn">Login</a>
+          <a href="/templates/enrollment.html" class="switcher-btn">Enrollment</a>
+          <a href="/templates/student_home.html" class="switcher-btn">Student Home</a>
+          <a href="/templates/class_history.html" class="switcher-btn">Class History</a>
+          <a href="/templates/teacher_classes.html" class="switcher-btn is-active">Teacher Classes</a>
+          <a href="/templates/teacher_students.html" class="switcher-btn">Assigned Students</a>
+          <a href="/templates/admin_dashboard.html" class="switcher-btn">Admin</a>
+        </div>
+        <button type="button" class="reset-demo-btn" id="reset-demo-btn">Reset demo</button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="app-header__inner">
+          <div class="app-header__brand">
+            <img src="/static/images/gursha_english_logo.jpg" alt="Gursha English" class="app-header__logo" />
+            <div class="app-header__titles">
+              <span class="app-header__title">Session Reports &bull; Dawit Tadesse</span>
+              <span class="app-header__subtitle">Record attendance &amp; lesson remarks for Admin &amp; Students</span>
+            </div>
+          </div>
+
+          <nav class="desktop-nav-pills" aria-label="Teacher desktop navigation">
+            <a href="/templates/teacher_classes.html" class="desktop-nav-btn">Today's Classes</a>
+            <a href="/templates/teacher_students.html" class="desktop-nav-btn">Assigned Students</a>
+            <a href="/templates/teacher_reports.html" class="desktop-nav-btn is-active">Reports</a>
+            <a href="/templates/teacher_comments.html" class="desktop-nav-btn">Comments &amp; Earnings</a>
+          </nav>
+
+          <a href="/templates/teacher_classes.html" class="btn btn-secondary btn-sm">&larr; Back to Classes</a>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <div class="stack-md">
+          <div class="stack-xs">
+            <h1 class="headline-md">Post-Class Attendance &amp; Reports</h1>
+            <p class="body-muted">Select a completed or active session, tap any absent student, and submit your lesson summary.</p>
+          </div>
+
+          <div class="teacher-grid">
+            <section class="stack-sm">
+              <span class="field-label">Select session</span>
+              <div id="teacher-report-selector-list" class="stack-sm"></div>
+            </section>
+
+            <section class="surface-card">
+              <h2 id="report-form-title" class="headline-sm">Submit report: Business English — Group A</h2>
+              <form id="teacher-report-form" class="stack-md">
+                <div class="stack-xs">
+                  <span class="field-label">Tap any absent student</span>
+                  <div id="teacher-report-roster" class="roster-grid"></div>
+                </div>
+
+                <div class="field-group">
+                  <label for="teacher-report-note" class="field-label">Lesson remarks &amp; student progress note</label>
+                  <textarea id="teacher-report-note" rows="4" class="input-control" required>Covered Unit 6 client negotiation phrases. All attending students participated actively in pair role-plays; Abel M. excused due to client call.</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Submit class report</button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-nav bottom-nav--4" aria-label="Teacher mobile navigation">
+        <a href="/templates/teacher_classes.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+          <span>Classes</span>
+        </a>
+        <a href="/templates/teacher_students.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+          <span>Students</span>
+        </a>
+        <a href="/templates/teacher_reports.html" class="bottom-nav__btn is-active">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" /></svg>
+          <span>Reports</span>
+        </a>
+        <a href="/templates/teacher_comments.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+          <span>Comments</span>
+        </a>
+      </nav>
+    </div>
+
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span>
+      <button type="button" id="toast-dismiss-btn" style="color:inherit;font-weight:700;" aria-label="Dismiss notification">&times;</button>
+    </div>
+  </body>
+</html>

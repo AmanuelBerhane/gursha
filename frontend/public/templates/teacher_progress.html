@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>History, Progress &amp; Lesson Plan — Gursha English Teacher Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/gursha.css" />
+    <script defer src="/static/js/gursha-data.js"></script>
+    <script defer src="/static/js/gursha-app.js"></script>
+  </head>
+  <body data-page="teacher-progress">
+    <header class="portal-switcher" aria-label="Pages navigation">
+      <div class="portal-switcher__inner">
+        <div class="portal-switcher__tabs">
+          <span class="portal-switcher__label">Gursha Pages:</span>
+          <a href="/templates/login.html" class="switcher-btn">Login</a>
+          <a href="/templates/enrollment.html" class="switcher-btn">Enrollment</a>
+          <a href="/templates/student_home.html" class="switcher-btn">Student Home</a>
+          <a href="/templates/class_history.html" class="switcher-btn">Class History</a>
+          <a href="/templates/teacher_classes.html" class="switcher-btn">Teacher Classes</a>
+          <a href="/templates/teacher_students.html" class="switcher-btn is-active">Assigned Students</a>
+          <a href="/templates/admin_dashboard.html" class="switcher-btn">Admin</a>
+        </div>
+        <button type="button" class="reset-demo-btn" id="reset-demo-btn">Reset demo</button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="app-header__inner">
+          <div class="app-header__brand">
+            <img src="/static/images/gursha_english_logo.jpg" alt="Gursha English" class="app-header__logo" />
+            <div class="app-header__titles">
+              <span class="app-header__title" id="tp-header-title">Class Progress &amp; History</span>
+              <span class="app-header__subtitle" id="tp-header-sub">Detailed history, lesson plans &amp; reschedule records</span>
+            </div>
+          </div>
+
+          <nav class="desktop-nav-pills" aria-label="Teacher desktop navigation">
+            <a href="/templates/teacher_classes.html" class="desktop-nav-btn">Today's Classes</a>
+            <a href="/templates/teacher_students.html" class="desktop-nav-btn is-active">Assigned Students</a>
+            <a href="/templates/teacher_reports.html" class="desktop-nav-btn">Reports</a>
+            <a href="/templates/teacher_comments.html" class="desktop-nav-btn">Comments &amp; Earnings</a>
+          </nav>
+
+          <a href="/templates/teacher_students.html" class="btn btn-secondary btn-sm">&larr; All Assigned</a>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <div class="stack-md" style="gap:20px;">
+          <a href="/templates/teacher_students.html" class="breadcrumb-link">&larr; Back to Assigned Students &amp; Groups</a>
+
+          <!-- Target Summary Card -->
+          <section class="surface-card surface-card--highlight">
+            <div class="summary-row" style="flex-wrap:wrap;gap:12px;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="avatar-circle" id="tp-avatar" style="width:52px;height:52px;font-size:17px;">HG</div>
+                <div class="stack-xs">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <h1 class="headline-md" id="tp-title">General English — Group B</h1>
+                    <span class="badge badge-primary" id="tp-kind-badge">Group Class</span>
+                  </div>
+                  <p style="font-size:13px;color:var(--on-surface-variant);" id="tp-meta">Instructor: Dawit Tadesse &bull; 4:00 PM EAT</p>
+                </div>
+              </div>
+
+              <div style="text-align:right;">
+                <span class="price-mono" style="font-size:20px;color:var(--primary);" id="tp-progress-label">Day 8 of 20</span>
+                <span style="display:block;font-size:12px;color:var(--success);font-weight:600;" id="tp-attendance-label">96% attendance</span>
+              </div>
+            </div>
+
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20">
+              <div class="progress-fill" id="tp-progress-bar" style="width:40%;"></div>
+            </div>
+
+            <div id="tp-group-members-row" class="stack-xs" hidden>
+              <span class="field-label">Students in this group (click a student to open individual history &amp; skills):</span>
+              <div id="tp-group-members-chips" class="filter-bar"></div>
+            </div>
+          </section>
+
+          <div class="students-workspace">
+            <!-- Left Column: Class History & Lesson Plans -->
+            <div class="stack-md">
+              <!-- Lesson Plan Builder & Saved Lesson Plans -->
+              <section class="surface-card">
+                <div class="summary-row">
+                  <div class="stack-xs">
+                    <h2 class="headline-sm">Lesson Plans</h2>
+                    <p style="font-size:12px;color:var(--on-surface-variant);" id="lp-target-caption">Create a structured lesson plan for this group or personal student.</p>
+                  </div>
+                  <span class="badge badge-primary" id="lp-count-badge">1 saved</span>
+                </div>
+
+                <div id="progress-lesson-plans-list" class="stack-sm"></div>
+
+                <form id="lesson-plan-form" class="stack-sm" style="border-top:1px solid var(--outline-variant);padding-top:14px;">
+                  <strong style="font-size:13px;color:var(--primary);">Make a new lesson plan</strong>
+                  <div class="two-col-mini">
+                    <label class="field-group">
+                      <span class="field-label">Lesson / Unit title</span>
+                      <input id="lp-unit-input" type="text" placeholder="e.g., Day 9 — Polite Disagreeing" class="input-control" required />
+                    </label>
+                    <label class="field-group">
+                      <span class="field-label">Scheduled date</span>
+                      <input id="lp-date-input" type="text" value="Tue, Dec 15, 2026" class="input-control" required />
+                    </label>
+                  </div>
+                  <label class="field-group">
+                    <span class="field-label">Learning objectives</span>
+                    <input id="lp-objectives-input" type="text" placeholder="What should the student/group master in this class?" class="input-control" required />
+                  </label>
+                  <label class="field-group">
+                    <span class="field-label">Class activities &amp; speaking drills</span>
+                    <textarea id="lp-activities-input" rows="2" placeholder="10m warm-up • 25m role-play • 15m pronunciation review..." class="input-control" required></textarea>
+                  </label>
+                  <label class="field-group">
+                    <span class="field-label">Homework / Prep assignment</span>
+                    <input id="lp-homework-input" type="text" placeholder="e.g., Practice 5 polite request phrases on page 19" class="input-control" required />
+                  </label>
+                  <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-start;">Save Lesson Plan</button>
+                </form>
+              </section>
+
+              <!-- Class History & Log Session -->
+              <section class="surface-card">
+                <div class="summary-row">
+                  <div class="stack-xs">
+                    <h2 class="headline-sm">Class History &amp; Session Log</h2>
+                    <p style="font-size:12px;color:var(--on-surface-variant);">Recorded lessons, attendance, and instructor notes.</p>
+                  </div>
+                  <span class="badge badge-neutral" id="tp-history-count">0 classes</span>
+                </div>
+
+                <div id="progress-history-list" class="stack-sm"></div>
+
+                <form id="log-class-form" class="stack-sm" style="border-top:1px solid var(--outline-variant);padding-top:14px;">
+                  <strong style="font-size:13px;color:var(--primary);">Record completed class session</strong>
+                  <div class="two-col-mini">
+                    <label class="field-group">
+                      <span class="field-label">Lesson topic covered</span>
+                      <input id="log-topic-input" type="text" placeholder="e.g., Unit 4: Workplace Discussions" class="input-control" required />
+                    </label>
+                    <label class="field-group">
+                      <span class="field-label">Attendance status</span>
+                      <select id="log-attendance-select" class="input-control">
+                        <option value="Present">Present / All Attended</option>
+                        <option value="Late">Joined Late</option>
+                        <option value="Absent">Excused / Absent</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label class="field-group">
+                    <span class="field-label">Session remark &amp; progress note</span>
+                    <input id="log-note-input" type="text" placeholder="Short feedback note recorded in history..." class="input-control" required />
+                  </label>
+                  <button type="submit" class="btn btn-secondary btn-sm" style="align-self:flex-start;">Record Session to History</button>
+                </form>
+              </section>
+            </div>
+
+            <!-- Right Column: Skills/Attendance + Two-Way Reschedules -->
+            <aside class="stack-md">
+              <!-- Student Controls (or Group Overview Controls) -->
+              <section id="tp-student-controls-card" class="surface-card">
+                <h2 class="headline-sm">Progress &amp; Skills</h2>
+
+                <div class="stack-xs">
+                  <span class="field-label">Today's attendance status</span>
+                  <div class="filter-bar">
+                    <button type="button" class="filter-tab is-active" data-mark-attendance="Present">Present</button>
+                    <button type="button" class="filter-tab" data-mark-attendance="Late">Late</button>
+                    <button type="button" class="filter-tab" data-mark-attendance="Absent">Absent</button>
+                  </div>
+                </div>
+
+                <form id="teacher-student-feedback-form" class="stack-sm" style="border-top:1px solid var(--outline-variant);padding-top:12px;">
+                  <label class="skill-range-row">
+                    <span class="summary-row" style="font-size:12px;">
+                      <span>Speaking fluency</span>
+                      <strong id="skill-speaking-val" class="price-mono" style="font-size:12px;color:var(--primary);">82%</strong>
+                    </span>
+                    <input id="skill-speaking" type="range" min="0" max="100" value="82" />
+                  </label>
+
+                  <label class="skill-range-row">
+                    <span class="summary-row" style="font-size:12px;">
+                      <span>Listening comprehension</span>
+                      <strong id="skill-listening-val" class="price-mono" style="font-size:12px;color:var(--primary);">88%</strong>
+                    </span>
+                    <input id="skill-listening" type="range" min="0" max="100" value="88" />
+                  </label>
+
+                  <label class="skill-range-row">
+                    <span class="summary-row" style="font-size:12px;">
+                      <span>Vocabulary &amp; expressions</span>
+                      <strong id="skill-vocabulary-val" class="price-mono" style="font-size:12px;color:var(--primary);">76%</strong>
+                    </span>
+                    <input id="skill-vocabulary" type="range" min="0" max="100" value="76" />
+                  </label>
+
+                  <label class="field-group">
+                    <span class="field-label">Latest teacher remark</span>
+                    <textarea id="teacher-student-remark-input" rows="2" class="input-control"></textarea>
+                  </label>
+
+                  <label class="field-group">
+                    <span class="field-label">Next class homework</span>
+                    <input id="teacher-student-hw-input" type="text" class="input-control" />
+                  </label>
+
+                  <button type="submit" class="btn btn-primary btn-full btn-sm">Save Progress &amp; Remark</button>
+                </form>
+              </section>
+
+              <!-- Reschedule Communication & Record -->
+              <section class="surface-card">
+                <div class="summary-row">
+                  <h2 class="headline-sm" style="font-size:16px;">Reschedule Communication</h2>
+                  <span class="badge badge-warning">Recorded</span>
+                </div>
+                <p style="font-size:12px;color:var(--on-surface-variant);">Any reschedule proposed here is sent to the Student Portal and permanently logged.</p>
+
+                <div id="progress-reschedules-list" class="stack-sm"></div>
+
+                <form id="progress-reschedule-form" class="stack-sm" style="border-top:1px solid var(--outline-variant);padding-top:12px;">
+                  <strong style="font-size:12px;color:var(--primary);">Propose a reschedule</strong>
+                  <div class="two-col-mini">
+                    <label class="field-group">
+                      <span class="field-label">New date</span>
+                      <input id="tp-res-date" type="date" value="2026-12-15" class="input-control input-control--mono" required />
+                    </label>
+                    <label class="field-group">
+                      <span class="field-label">New time (EAT)</span>
+                      <input id="tp-res-time" type="time" value="18:00" class="input-control input-control--mono" required />
+                    </label>
+                  </div>
+                  <label class="field-group">
+                    <span class="field-label">Message / Reason for student</span>
+                    <input id="tp-res-reason" type="text" placeholder="e.g., Moving 4:00 PM class to 6:00 PM EAT" class="input-control" required />
+                  </label>
+                  <button type="submit" class="btn btn-secondary btn-full btn-sm">Send &amp; Record Reschedule</button>
+                </form>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-nav bottom-nav--4" aria-label="Teacher mobile navigation">
+        <a href="/templates/teacher_classes.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+          <span>Classes</span>
+        </a>
+        <a href="/templates/teacher_students.html" class="bottom-nav__btn is-active">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+          <span>Students</span>
+        </a>
+        <a href="/templates/teacher_reports.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" /></svg>
+          <span>Reports</span>
+        </a>
+        <a href="/templates/teacher_comments.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+          <span>Comments</span>
+        </a>
+      </nav>
+    </div>
+
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span>
+      <button type="button" id="toast-dismiss-btn" style="color:inherit;font-weight:700;" aria-label="Dismiss notification">&times;</button>
+    </div>
+  </body>
+</html>

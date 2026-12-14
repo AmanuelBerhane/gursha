@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>History of Classes — Gursha English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/gursha.css" />
+    <script defer src="/static/js/gursha-data.js"></script>
+    <script defer src="/static/js/gursha-app.js"></script>
+  </head>
+  <body data-page="class-history">
+    <header class="portal-switcher" aria-label="Pages navigation">
+      <div class="portal-switcher__inner">
+        <div class="portal-switcher__tabs">
+          <span class="portal-switcher__label">Gursha Pages:</span>
+          <a href="/templates/login.html" class="switcher-btn">Login</a>
+          <a href="/templates/enrollment.html" class="switcher-btn">Enrollment</a>
+          <a href="/templates/student_home.html" class="switcher-btn">Student Home</a>
+          <a href="/templates/class_history.html" class="switcher-btn is-active">Class History</a>
+          <a href="/templates/teacher_classes.html" class="switcher-btn">Teacher Classes</a>
+          <a href="/templates/teacher_students.html" class="switcher-btn">Assigned Students</a>
+          <a href="/templates/admin_dashboard.html" class="switcher-btn">Admin</a>
+        </div>
+        <button type="button" class="reset-demo-btn" id="reset-demo-btn">Reset demo</button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="app-header__inner">
+          <div class="app-header__brand">
+            <img src="/static/images/gursha_english_logo.jpg" alt="Gursha English" class="app-header__logo" />
+            <div class="app-header__titles">
+              <span class="app-header__title">History of Classes</span>
+              <span id="history-student-sub" class="app-header__subtitle">Hana Girma &bull; General English (Group B)</span>
+            </div>
+          </div>
+
+          <nav class="desktop-nav-pills" aria-label="Student desktop navigation">
+            <a href="/templates/student_home.html" class="desktop-nav-btn">Home</a>
+            <a href="/templates/class_history.html" class="desktop-nav-btn is-active">History of Classes</a>
+            <a href="/templates/enrollment.html" class="desktop-nav-btn">Course &amp; Mode</a>
+          </nav>
+
+          <a href="/templates/student_home.html" class="btn btn-secondary btn-sm">Back to Home</a>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <div class="stack-md" style="gap:24px;">
+          <!-- Summary Metrics Strip -->
+          <section class="stats-strip">
+            <article class="stat-tile">
+              <span class="stat-tile__label">Completed lessons</span>
+              <span class="stat-tile__value tabular-nums" id="hist-stat-completed">6 / 20</span>
+              <span class="stat-tile__sub">Current billing cycle</span>
+            </article>
+            <article class="stat-tile">
+              <span class="stat-tile__label">Attendance rate</span>
+              <span class="stat-tile__value tabular-nums" style="color:var(--success);" id="hist-stat-attendance">100%</span>
+              <span class="stat-tile__sub">On-time Google Meet</span>
+            </article>
+            <article class="stat-tile">
+              <span class="stat-tile__label">Scheduled upcoming</span>
+              <span class="stat-tile__value tabular-nums" id="hist-stat-upcoming">2</span>
+              <span class="stat-tile__sub">Next: Today 4:00 PM EAT</span>
+            </article>
+            <article class="stat-tile">
+              <span class="stat-tile__label">Instructor</span>
+              <span class="stat-tile__value" style="font-size:18px;">Dawit Tadesse</span>
+              <span class="stat-tile__sub">General English &bull; Group B</span>
+            </article>
+          </section>
+
+          <!-- Filter & Search Bar -->
+          <div class="page-toolbar">
+            <div class="filter-bar" role="tablist" aria-label="Filter class history">
+              <button type="button" class="filter-tab is-active" data-history-filter="all">All sessions</button>
+              <button type="button" class="filter-tab" data-history-filter="completed">Completed</button>
+              <button type="button" class="filter-tab" data-history-filter="upcoming">Upcoming &amp; Today</button>
+            </div>
+            <div class="input-wrap" style="max-width:280px;width:100%;">
+              <svg class="icon input-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+              <input id="class-history-search" type="search" placeholder="Search unit, topic, teacher..." class="input-control input-control--with-left" style="padding-top:8px;padding-bottom:8px;" />
+            </div>
+          </div>
+
+          <!-- Desktop History Table -->
+          <div class="desktop-only-table table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Session &amp; Date</th>
+                  <th scope="col">Lesson Topic</th>
+                  <th scope="col">Teacher</th>
+                  <th scope="col">Attendance</th>
+                  <th scope="col">Teacher Remark &amp; Notes</th>
+                </tr>
+              </thead>
+              <tbody id="class-history-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile History Cards -->
+          <div id="class-history-mobile-cards" class="mobile-only-cards"></div>
+
+          <!-- Recorded Reschedules Log -->
+          <section class="surface-card">
+            <div class="summary-row">
+              <div class="stack-xs">
+                <h2 class="headline-sm">Recorded Schedule &amp; Reschedule Log</h2>
+                <p style="font-size:12px;color:var(--on-surface-variant);">All teacher and student reschedule communications recorded by Gursha English.</p>
+              </div>
+              <span class="badge badge-primary">Audit Log</span>
+            </div>
+            <div id="history-reschedules-list" class="stack-sm"></div>
+          </section>
+        </div>
+      </main>
+
+      <nav class="bottom-nav bottom-nav--4" aria-label="Student navigation">
+        <a href="/templates/student_home.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+          <span>Home</span>
+        </a>
+        <a href="/templates/class_history.html" class="bottom-nav__btn is-active">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+          <span>History</span>
+        </a>
+        <a href="/templates/enrollment.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" /></svg>
+          <span>Course</span>
+        </a>
+        <a href="/templates/login.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></svg>
+          <span>Sign out</span>
+        </a>
+      </nav>
+    </div>
+
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span>
+      <button type="button" id="toast-dismiss-btn" style="color:inherit;font-weight:700;" aria-label="Dismiss notification">&times;</button>
+    </div>
+  </body>
+</html>

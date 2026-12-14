@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Teachers &amp; Student Assignments — Gursha English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/gursha.css" />
+    <script defer src="/static/js/gursha-data.js"></script>
+    <script defer src="/static/js/gursha-app.js"></script>
+  </head>
+  <body data-page="admin-groups">
+    <header class="portal-switcher" aria-label="Pages navigation">
+      <div class="portal-switcher__inner">
+        <div class="portal-switcher__tabs">
+          <span class="portal-switcher__label">Gursha Pages:</span>
+          <a href="/templates/login.html" class="switcher-btn">Login</a>
+          <a href="/templates/enrollment.html" class="switcher-btn">Enrollment</a>
+          <a href="/templates/student_home.html" class="switcher-btn">Student Home</a>
+          <a href="/templates/class_history.html" class="switcher-btn">Class History</a>
+          <a href="/templates/teacher_classes.html" class="switcher-btn">Teacher Classes</a>
+          <a href="/templates/teacher_students.html" class="switcher-btn">Assigned Students</a>
+          <a href="/templates/admin_dashboard.html" class="switcher-btn is-active">Admin</a>
+        </div>
+        <button type="button" class="reset-demo-btn" id="reset-demo-btn">Reset demo</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar" aria-label="Admin navigation">
+        <div class="stack-md">
+          <div class="admin-brand">
+            <img src="/static/images/gursha_english_logo.jpg" alt="Gursha English" class="admin-brand__logo" />
+            <div class="stack-xs">
+              <strong class="headline-sm" style="font-size:15px;">Gursha English</strong>
+              <span style="font-size:11px;color:var(--on-surface-variant);">Admin Operations</span>
+            </div>
+          </div>
+
+          <nav class="admin-nav">
+            <a href="/templates/admin_dashboard.html" class="admin-nav-btn">
+              <span class="admin-nav-btn__left">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg>
+                <span>Overview</span>
+              </span>
+            </a>
+            <a href="/templates/admin_approvals.html" class="admin-nav-btn">
+              <span class="admin-nav-btn__left">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6M22 11h-6" /></svg>
+                <span>Approvals</span>
+              </span>
+              <span id="admin-badge-approvals" class="badge badge-warning tabular-nums">4</span>
+            </a>
+            <a href="/templates/admin_lesson_plans.html" class="admin-nav-btn">
+              <span class="admin-nav-btn__left">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg>
+                <span>Lesson Plans</span>
+              </span>
+              <span id="admin-badge-lesson-plans" class="badge badge-warning tabular-nums">1</span>
+            </a>
+            <a href="/templates/admin_payments.html" class="admin-nav-btn">
+              <span class="admin-nav-btn__left">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></svg>
+                <span>Payments</span>
+              </span>
+              <span id="admin-badge-payments" class="badge badge-warning tabular-nums">3</span>
+            </a>
+            <a href="/templates/admin_groups.html" class="admin-nav-btn is-active">
+              <span class="admin-nav-btn__left">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                <span>Groups &amp; Teachers</span>
+              </span>
+            </a>
+            <a href="/templates/admin_inbox.html" class="admin-nav-btn">
+              <span class="admin-nav-btn__left">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                <span>Inbox</span>
+              </span>
+              <span id="admin-badge-inbox" class="badge badge-error tabular-nums">5</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="admin-profile-footer">
+          <div class="avatar-circle">MA</div>
+          <div class="stack-xs" style="min-width:0;">
+            <strong style="font-size:13px;">Mekdes Alemu</strong>
+            <span style="font-size:11px;color:var(--on-surface-variant);">Academic Director</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="admin-workspace">
+        <header class="admin-top-bar">
+          <div class="stack-xs">
+            <h1 class="headline-md">Teachers, Cohorts &amp; Student Assignments</h1>
+            <p class="body-muted">Add new instructors, manage group &amp; personal classes, and assign signed-up students to teachers.</p>
+          </div>
+
+          <div class="input-wrap admin-search-box">
+            <svg class="icon input-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+            <input id="admin-search-input" type="search" placeholder="Filter teacher, student, or group..." class="input-control input-control--with-left" style="padding-top:9px;padding-bottom:9px;font-size:13px;" />
+          </div>
+        </header>
+
+        <!-- Admin Forms: Add Teacher + Assign Student to Teacher -->
+        <section class="admin-two-col-forms" aria-label="Teacher and Assignment Controls">
+          <article class="surface-card">
+            <div class="stack-xs">
+              <span class="badge badge-primary" style="align-self:flex-start;">Staff Onboarding</span>
+              <h2 class="headline-sm">Add New Teacher</h2>
+              <p style="font-size:12px;color:var(--on-surface-variant);">Create an instructor profile so Admin can assign students and groups to them.</p>
+            </div>
+            <form id="admin-add-teacher-form" class="stack-sm">
+              <div class="two-col-mini">
+                <label class="field-group">
+                  <span class="field-label">Full name</span>
+                  <input id="new-teacher-name" type="text" placeholder="e.g., Bereket Tesfaye" class="input-control" required />
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Courses / Specialty</span>
+                  <input id="new-teacher-specialty" type="text" placeholder="e.g., IELTS &amp; Business English" class="input-control" required />
+                </label>
+              </div>
+              <div class="two-col-mini">
+                <label class="field-group">
+                  <span class="field-label">Email address</span>
+                  <input id="new-teacher-email" type="email" placeholder="bereket@gurshaenglish.et" class="input-control" required />
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Phone number</span>
+                  <input id="new-teacher-phone" type="tel" placeholder="+251 911 45 80 12" class="input-control input-control--mono" required />
+                </label>
+              </div>
+              <div class="two-col-mini">
+                <label class="field-group">
+                  <span class="field-label">Google Meet room link</span>
+                  <input id="new-teacher-meet" type="text" placeholder="meet.google.com/gur-ber-101" class="input-control input-control--mono" required />
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Rate per class (ETB)</span>
+                  <input id="new-teacher-rate" type="number" min="300" step="50" value="700" class="input-control input-control--mono" required />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Add Teacher to Gursha</button>
+            </form>
+          </article>
+
+          <article class="surface-card">
+            <div class="stack-xs">
+              <span class="badge badge-success" style="align-self:flex-start;">Placement</span>
+              <h2 class="headline-sm">Assign Student to Teacher</h2>
+              <p style="font-size:12px;color:var(--on-surface-variant);">Assign any signed-up student to a teacher as a Group Class or Personal 1-to-1.</p>
+            </div>
+            <form id="admin-assign-student-form" class="stack-sm">
+              <label class="field-group">
+                <span class="field-label">Select signed-up student</span>
+                <select id="assign-student-select" class="input-control" required></select>
+              </label>
+
+              <div class="two-col-mini">
+                <label class="field-group">
+                  <span class="field-label">Assign to teacher</span>
+                  <select id="assign-teacher-select" class="input-control" required></select>
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Class mode</span>
+                  <select id="assign-mode-select" class="input-control">
+                    <option value="Group Class">Group Class</option>
+                    <option value="Private 1-to-1">Personal (Private 1-to-1)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="two-col-mini">
+                <label class="field-group">
+                  <span class="field-label">Group or personal room</span>
+                  <select id="assign-group-select" class="input-control"></select>
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Schedule time (EAT)</span>
+                  <input id="assign-schedule-input" type="text" value="6:00 PM EAT (Mon/Wed/Fri)" class="input-control" required />
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Confirm Teacher-Student Assignment</button>
+            </form>
+          </article>
+        </section>
+
+        <!-- Teachers Directory -->
+        <section class="stack-sm">
+          <div class="summary-row">
+            <h2 class="headline-sm">Teachers Directory</h2>
+            <span id="admin-teachers-count" class="badge badge-neutral tabular-nums">3 teachers</span>
+          </div>
+          <div id="admin-teachers-list" class="roster-grid-cards"></div>
+        </section>
+
+        <!-- Signed-up Students Registry & Assignments Table -->
+        <section class="stack-sm">
+          <div class="summary-row">
+            <h2 class="headline-sm">Signed-Up Students &amp; Teacher Placements</h2>
+            <span id="admin-registry-count" class="badge badge-neutral tabular-nums">9 students</span>
+          </div>
+          <div class="table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Course &amp; Mode</th>
+                  <th>Assigned Teacher</th>
+                  <th>Group / Class</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-students-registry-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Active Groups & Cohorts -->
+        <section class="stack-sm">
+          <h2 class="headline-sm">Active Groups &amp; Personal Rooms</h2>
+          <div id="admin-groups-list" class="two-col-mini" aria-label="Active groups and cohorts"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span>
+      <button type="button" id="toast-dismiss-btn" style="color:inherit;font-weight:700;" aria-label="Dismiss notification">&times;</button>
+    </div>
+  </body>
+</html>

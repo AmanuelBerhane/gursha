@@ -1,0 +1,6 @@
+{
+  "name": "Gursha English",
+  "description": "Live English classes on Google Meet, built around your goals — Student, Teacher, and School Operations platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

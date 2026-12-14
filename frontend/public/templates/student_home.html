@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Home — Gursha English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/gursha.css" />
+    <script defer src="/static/js/gursha-data.js"></script>
+    <script defer src="/static/js/gursha-app.js"></script>
+  </head>
+  <body data-page="student-home">
+    <header class="portal-switcher" aria-label="Pages navigation">
+      <div class="portal-switcher__inner">
+        <div class="portal-switcher__tabs">
+          <span class="portal-switcher__label">Gursha Pages:</span>
+          <a href="/templates/login.html" class="switcher-btn">Login</a>
+          <a href="/templates/enrollment.html" class="switcher-btn">Enrollment</a>
+          <a href="/templates/student_home.html" class="switcher-btn is-active">Student Home</a>
+          <a href="/templates/class_history.html" class="switcher-btn">Class History</a>
+          <a href="/templates/teacher_classes.html" class="switcher-btn">Teacher Classes</a>
+          <a href="/templates/teacher_students.html" class="switcher-btn">Assigned Students</a>
+          <a href="/templates/admin_dashboard.html" class="switcher-btn">Admin</a>
+        </div>
+        <button type="button" class="reset-demo-btn" id="reset-demo-btn">Reset demo</button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="app-header__inner">
+          <div class="app-header__brand">
+            <img src="/static/images/gursha_english_logo.jpg" alt="Gursha English" class="app-header__logo" />
+            <div class="app-header__titles">
+              <span id="student-greeting" class="app-header__title">Selam, Hana</span>
+              <span id="student-subhead" class="app-header__subtitle">General English &bull; Group B</span>
+            </div>
+          </div>
+
+          <nav class="desktop-nav-pills" aria-label="Student desktop navigation">
+            <a href="/templates/student_home.html" class="desktop-nav-btn is-active">Home</a>
+            <a href="/templates/class_history.html" class="desktop-nav-btn">History of Classes</a>
+            <a href="/templates/enrollment.html" class="desktop-nav-btn">Course &amp; Mode</a>
+          </nav>
+
+          <div class="notif-wrapper">
+            <button type="button" id="student-notif-btn" class="icon-circle-btn" aria-label="Notifications">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
+              <span id="student-notif-badge" class="notif-count tabular-nums">2</span>
+            </button>
+            <div id="student-notif-popover" class="notif-popover" hidden>
+              <div class="summary-row"><strong class="headline-sm" style="font-size:14px;">Notifications</strong><button type="button" id="close-notif-btn" class="field-link">Close</button></div>
+              <div id="student-notif-list" class="stack-sm"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <div class="student-home-grid">
+          <div class="stack-md">
+            <section class="hero-class-card">
+              <div class="hero-class-card__top">
+                <span class="badge badge-white" id="student-next-countdown">Next class &bull; In 15 min</span>
+                <span class="hero-class-card__time tabular-nums" id="student-next-time">4:00 PM EAT</span>
+              </div>
+              <div class="stack-xs">
+                <h1 class="hero-class-card__title" id="student-next-topic">Unit 4: Workplace Discussions</h1>
+                <p class="hero-class-card__meta" id="student-next-teacher">With Teacher Dawit Tadesse &bull; Google Meet</p>
+              </div>
+              <button type="button" id="student-join-class-btn" class="btn btn-inverse btn-full">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z" /><rect width="14" height="12" x="2" y="6" rx="2" ry="2" /></svg>
+                <span>Join class</span>
+              </button>
+            </section>
+
+            <section class="surface-card">
+              <div class="summary-row">
+                <div class="stack-xs">
+                  <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Monthly progress</span>
+                  <h2 class="headline-sm tabular-nums" id="student-progress-days">Day 8 of 20</h2>
+                </div>
+                <span class="price-mono" style="color:var(--primary);" id="student-progress-pct">40%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="8" aria-valuemin="0" aria-valuemax="20">
+                <div class="progress-fill" id="student-progress-bar" style="width:40%;"></div>
+              </div>
+              <div class="summary-row">
+                <p style="font-size:12px;color:var(--on-surface-variant);" id="student-progress-sub">12 classes remaining this month &bull; 100% attendance</p>
+                <a href="/templates/class_history.html" class="field-link">View class history &rarr;</a>
+              </div>
+            </section>
+
+            <section class="surface-card">
+              <h2 class="headline-sm" style="font-size:16px;">Message your teacher</h2>
+              <form id="student-message-form" class="stack-sm">
+                <textarea id="student-message-input" rows="2" placeholder="Ask about homework, group times, or rescheduling..." class="input-control"></textarea>
+                <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-end;">Send message</button>
+              </form>
+              <div id="student-messages-list" class="stack-sm"></div>
+            </section>
+          </div>
+
+          <div class="stack-md">
+            <div class="two-col-mini">
+              <article class="surface-card surface-card--low">
+                <span style="font-size:11px;font-weight:600;color:var(--on-surface-variant);">Learning mode</span>
+                <div class="stack-xs">
+                  <strong class="headline-sm" style="font-size:16px;" id="student-mode-val">Group Class</strong>
+                  <span style="font-size:12px;color:var(--on-surface-variant);" id="student-mode-sub">Max 6 students</span>
+                </div>
+              </article>
+              <article class="surface-card surface-card--low">
+                <span style="font-size:11px;font-weight:600;color:var(--on-surface-variant);">Payment status</span>
+                <div class="stack-xs" style="align-items:flex-start;">
+                  <span class="badge badge-success" id="student-payment-badge">Paid &bull; Verified</span>
+                  <span style="font-family:var(--font-mono);font-size:12px;" class="tabular-nums" id="student-fee-val">2,400 ETB / mo</span>
+                </div>
+              </article>
+            </div>
+
+            <section class="surface-card surface-card--tertiary">
+              <div class="summary-row"><strong style="font-size:12px;">Latest teacher remark</strong><span style="font-size:12px;" id="student-remark-date">Dec 11</span></div>
+              <p id="student-remark-text" style="font-size:14px;">"Great fluency on past-tense storytelling, Hana. Review the polite request phrases on page 18 before today's session."</p>
+            </section>
+
+            <section class="surface-card" id="student-lesson-plan-card">
+              <div class="summary-row">
+                <strong class="headline-sm" style="font-size:15px;">Teacher's Lesson Plan</strong>
+                <span class="badge badge-primary" id="student-lp-date">Sun, Dec 13</span>
+              </div>
+              <div class="stack-xs">
+                <strong style="font-size:13px;color:var(--primary);" id="student-lp-unit">Unit 4: Workplace Discussions &amp; Polite Requests</strong>
+                <p style="font-size:12px;color:var(--on-surface-variant);" id="student-lp-objectives"></p>
+                <p style="font-size:12px;color:var(--on-surface);" id="student-lp-homework"></p>
+              </div>
+            </section>
+
+            <section class="surface-card">
+              <div class="summary-row">
+                <strong class="headline-sm" style="font-size:15px;">Reschedule Communication</strong>
+                <span class="badge badge-warning">Recorded</span>
+              </div>
+              <div id="student-reschedules-list" class="stack-sm"></div>
+              <form id="student-reschedule-form" class="stack-sm" style="border-top:1px solid var(--outline-variant);padding-top:12px;">
+                <strong style="font-size:12px;color:var(--primary);">Request a class reschedule</strong>
+                <div class="two-col-mini">
+                  <label class="field-group">
+                    <span class="field-label">Preferred date</span>
+                    <input id="stu-res-date" type="date" value="2026-12-16" class="input-control input-control--mono" required />
+                  </label>
+                  <label class="field-group">
+                    <span class="field-label">Preferred time (EAT)</span>
+                    <input id="stu-res-time" type="time" value="18:00" class="input-control input-control--mono" required />
+                  </label>
+                </div>
+                <input id="stu-res-reason" type="text" placeholder="Reason for your teacher..." class="input-control" required />
+                <button type="submit" class="btn btn-secondary btn-sm btn-full">Send Reschedule Request to Teacher</button>
+              </form>
+            </section>
+
+            <section class="surface-card">
+              <span class="field-label" style="color:var(--on-surface-variant);">Quick links</span>
+              <a href="/templates/class_history.html" class="btn btn-secondary btn-sm btn-full" style="justify-content:space-between;">
+                <span>Open History of Classes</span>
+                <span>&rarr;</span>
+              </a>
+              <a href="/templates/enrollment.html" class="btn btn-secondary btn-sm btn-full" style="justify-content:space-between;">
+                <span>Switch Course or Mode</span>
+                <span>&rarr;</span>
+              </a>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-nav bottom-nav--4" aria-label="Student navigation">
+        <a href="/templates/student_home.html" class="bottom-nav__btn is-active">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+          <span>Home</span>
+        </a>
+        <a href="/templates/class_history.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+          <span>History</span>
+        </a>
+        <a href="/templates/enrollment.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" /></svg>
+          <span>Course</span>
+        </a>
+        <a href="/templates/login.html" class="bottom-nav__btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></svg>
+          <span>Sign out</span>
+        </a>
+      </nav>
+    </div>
+
+    <div id="live-meet-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="meet-modal-title" hidden>
+      <div class="modal-panel">
+        <header class="modal-header">
+          <div class="stack-xs"><h2 id="meet-modal-title" class="headline-sm" style="color:var(--on-primary);">Live Class</h2><span id="meet-modal-time" style="font-size:12px;color:var(--inverse-primary);"></span></div>
+          <button type="button" id="close-meet-modal-btn" class="icon-circle-btn" style="background:rgba(255,255,255,0.14);color:#fff;" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+        </header>
+        <div class="modal-body">
+          <div class="meet-stage">
+            <div class="meet-avatar" id="meet-modal-initials">DT</div>
+            <strong id="meet-modal-host-text"></strong>
+            <div class="meet-controls"><button type="button" id="meet-toggle-mic" class="meet-ctrl-btn">Mic on</button><button type="button" id="meet-toggle-cam" class="meet-ctrl-btn">Camera on</button></div>
+          </div>
+          <div class="surface-card surface-card--low" style="flex-direction:row;align-items:center;justify-content:space-between;">
+            <div class="stack-xs"><span class="field-label">Google Meet Room Link</span><span id="meet-modal-code" class="price-mono" style="color:var(--primary);font-size:13px;"></span></div>
+            <button type="button" id="meet-copy-link-btn" class="btn btn-secondary btn-sm">Copy link</button>
+          </div>
+          <div style="display:flex;gap:10px;"><button type="button" id="meet-confirm-join-btn" class="btn btn-primary" style="flex:1;">Confirm Joined</button><button type="button" id="meet-leave-btn" class="btn btn-danger-outline">Leave</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span>
+      <button type="button" id="toast-dismiss-btn" style="color:inherit;font-weight:700;" aria-label="Dismiss notification">&times;</button>
+    </div>
+  </body>
+</html>
