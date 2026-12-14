@@ -50,11 +50,11 @@
               </span>
               <span id="admin-badge-payments" class="badge badge-warning tabular-nums">3</span>
             </a>
-            <a href="/portal-admin/groups/" class="admin-nav-btn">
-              <span class="admin-nav-btn__left">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-                <span>Groups &amp; Teachers</span>
-              </span>
+            <a href="/portal-admin/users/" class="admin-nav-btn">
+              <span class="admin-nav-btn__left"><span>Users</span></span>
+            </a>
+            <a href="/portal-admin/appointments/" class="admin-nav-btn">
+              <span class="admin-nav-btn__left"><span>Appointments</span></span>
             </a>
             <a href="/portal-admin/inbox/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
@@ -88,6 +88,29 @@
             <input id="admin-search-input" type="search" placeholder="Search name or CBE/Telebirr ref..." class="input-control input-control--with-left" style="padding-top:9px;padding-bottom:9px;font-size:13px;" />
           </div>
         </header>
+
+        <div id="salary-reminder-banner" class="alert-box alert-box--error" style="margin-bottom:14px;" hidden></div>
+
+        <article class="surface-card" style="margin-bottom:16px;">
+          <div class="summary-row" style="flex-wrap:wrap;gap:10px;">
+            <div class="stack-xs">
+              <span class="badge badge-warning" style="align-self:flex-start;">Salary Reminder</span>
+              <h2 class="headline-sm">Set Salary Payout Reminder Date</h2>
+              <p style="font-size:12px;color:var(--on-surface-variant);">The system reminds Admins on this date to pay teacher salaries.</p>
+            </div>
+            <form id="salary-reminder-form" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+              <label class="field-group">
+                <span class="field-label">Reminder date</span>
+                <input id="salary-reminder-date" type="date" class="input-control input-control--mono" required />
+              </label>
+              <label class="field-group">
+                <span class="field-label">Note (optional)</span>
+                <input id="salary-reminder-note" type="text" placeholder="e.g., Monthly teacher payroll" class="input-control" />
+              </label>
+              <button type="submit" class="btn btn-primary btn-sm">Save Reminder Date</button>
+            </form>
+          </div>
+        </article>
 
         <section class="admin-two-col-forms" aria-label="Admin Pricing and Teacher Salaries">
           <article class="surface-card">
@@ -138,6 +161,7 @@
                   <input id="payout-end" type="date" class="input-control input-control--mono" required />
                 </label>
               </div>
+              <div id="payout-breakdown" style="font-size:12px;color:var(--primary);font-weight:500;"></div>
               <button type="submit" class="btn btn-primary btn-sm">Create Teacher Salary Payout</button>
             </form>
           </article>

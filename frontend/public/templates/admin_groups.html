@@ -117,14 +117,27 @@
                   </div>
                 </label>
                 <label class="field-group">
-                  <span class="field-label">Rate per class (ETB)</span>
-                  <input id="new-teacher-rate" type="number" min="300" step="50" value="700" class="input-control input-control--mono" required />
+                  <span class="field-label">Employment type</span>
+                  <select id="new-teacher-emp-type" class="input-control">
+                    <option value="part_time">Part-time (Rate &times; Classes)</option>
+                    <option value="salaried">Salaried (Fixed Monthly Salary)</option>
+                  </select>
                 </label>
               </div>
-              <label class="field-group">
-                <span class="field-label">Temporary password</span>
-                <input id="new-teacher-password" type="password" value="GurshaTeacher123!" class="input-control" required />
-              </label>
+              <div class="two-col-mini">
+                <label class="field-group" id="new-teacher-rate-wrap">
+                  <span class="field-label">Rate per class (ETB)</span>
+                  <input id="new-teacher-rate" type="number" min="0" step="50" value="700" class="input-control input-control--mono" />
+                </label>
+                <label class="field-group" id="new-teacher-salary-wrap" hidden>
+                  <span class="field-label">Fixed monthly salary (ETB)</span>
+                  <input id="new-teacher-salary" type="number" min="0" step="100" value="15000" class="input-control input-control--mono" />
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Temporary password</span>
+                  <input id="new-teacher-password" type="password" value="GurshaTeacher123!" class="input-control" required />
+                </label>
+              </div>
               <button type="submit" class="btn btn-primary btn-full">Add Teacher</button>
             </form>
           </article>
@@ -198,38 +211,63 @@
                     <option value="private">Private 1-to-1</option>
                   </select>
                 </label>
+                <label class="field-group" id="assign-group-limit-wrap">
+                  <span class="field-label">Group student limit</span>
+                  <input id="assign-group-limit" type="number" min="2" max="50" value="6" class="input-control input-control--mono" />
+                </label>
+              </div>
+
+              <div class="two-col-mini">
                 <label class="field-group">
                   <span class="field-label">Group / room name (optional)</span>
                   <input id="assign-group-name" type="text" placeholder="e.g., Group A - Morning" class="input-control" />
                 </label>
-              </div>
-
-              <div class="two-col-mini">
                 <label class="field-group">
                   <span class="field-label">Start date</span>
                   <input id="assign-start-date" type="date" class="input-control input-control--mono" required />
                 </label>
-                <label class="field-group">
-                  <span class="field-label">Class time (EAT)</span>
-                  <input id="assign-class-time" type="time" value="16:00" class="input-control input-control--mono" required />
-                </label>
               </div>
 
-              <div class="two-col-mini">
-                <label class="field-group">
-                  <span class="field-label">Repeat schedule</span>
-                  <select id="assign-repeat-days" class="input-control">
-                    <option value="mon,wed,fri">Mon / Wed / Fri (Repeating)</option>
-                    <option value="tue,thu,sat">Tue / Thu / Sat (Repeating)</option>
-                    <option value="mon,tue,wed,thu,fri">Daily Mon–Fri (Repeating)</option>
-                    <option value="sat,sun">Weekends Sat / Sun (Repeating)</option>
-                  </select>
-                </label>
-                <label class="field-group">
-                  <span class="field-label">Recurring lessons count</span>
-                  <input id="assign-lesson-count" type="number" min="1" max="40" value="20" class="input-control input-control--mono" required />
-                </label>
+              <div class="field-group">
+                <span class="field-label">Custom days &amp; corresponding times (EAT)</span>
+                <div id="custom-schedule-days" class="stack-xs" style="border:1px solid var(--outline-variant);border-radius:10px;padding:10px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:13px;min-width:85px;"><input type="checkbox" class="sched-day-cb" value="mon" checked /> Mon</label>
+                    <input type="time" class="input-control input-control--mono sched-day-time" data-day="mon" value="16:00" style="max-width:140px;padding:4px 8px;" />
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:13px;min-width:85px;"><input type="checkbox" class="sched-day-cb" value="tue" /> Tue</label>
+                    <input type="time" class="input-control input-control--mono sched-day-time" data-day="tue" value="16:00" style="max-width:140px;padding:4px 8px;" />
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:13px;min-width:85px;"><input type="checkbox" class="sched-day-cb" value="wed" checked /> Wed</label>
+                    <input type="time" class="input-control input-control--mono sched-day-time" data-day="wed" value="16:00" style="max-width:140px;padding:4px 8px;" />
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:13px;min-width:85px;"><input type="checkbox" class="sched-day-cb" value="thu" /> Thu</label>
+                    <input type="time" class="input-control input-control--mono sched-day-time" data-day="thu" value="16:00" style="max-width:140px;padding:4px 8px;" />
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:13px;min-width:85px;"><input type="checkbox" class="sched-day-cb" value="fri" checked /> Fri</label>
+                    <input type="time" class="input-control input-control--mono sched-day-time" data-day="fri" value="16:00" style="max-width:140px;padding:4px 8px;" />
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:13px;min-width:85px;"><input type="checkbox" class="sched-day-cb" value="sat" /> Sat</label>
+                    <input type="time" class="input-control input-control--mono sched-day-time" data-day="sat" value="10:00" style="max-width:140px;padding:4px 8px;" />
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:13px;min-width:85px;"><input type="checkbox" class="sched-day-cb" value="sun" /> Sun</label>
+                    <input type="time" class="input-control input-control--mono sched-day-time" data-day="sun" value="10:00" style="max-width:140px;padding:4px 8px;" />
+                  </div>
+                </div>
               </div>
+
+              <label class="field-group">
+                <span class="field-label">Recurring lessons count</span>
+                <input id="assign-lesson-count" type="number" min="1" max="40" value="20" class="input-control input-control--mono" required />
+              </label>
+
+              <div id="assign-conflict-box" class="alert-box alert-box--error" hidden></div>
 
               <button type="submit" class="btn btn-primary btn-full">Appoint Recurring Schedule</button>
             </form>

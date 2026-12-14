@@ -219,6 +219,36 @@
   }
 
   // ------------------------------------------------------------------------
+  // Page: Change Temporary Password
+  // ------------------------------------------------------------------------
+  function initChangePasswordPage() {
+    var form = qs('#change-password-form');
+    var errBox = qs('#cp-error');
+    if (!form) return;
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (errBox) errBox.hidden = true;
+      try {
+        var data = await apiFetch('/api/auth/change-password/', {
+          method: 'POST',
+          body: {
+            current_password: qs('#cp-current').value,
+            new_password: qs('#cp-new').value,
+            confirm_password: qs('#cp-confirm').value,
+          },
+        });
+        showToast('Password updated!');
+        global.location.href = data.redirect || '/';
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err.message;
+          errBox.hidden = false;
+        }
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------
   // Page: Enrollment (Learning Mode ONLY + Pre-Payment Screenshot)
   // ------------------------------------------------------------------------
   function initEnrollmentPage() {
@@ -756,6 +786,361 @@
     }).catch(function () {});
   }
 
+  // ------------------------------------------------------------------------
+  // Admin: Users & Manage User (Tabs: USERS / MANAGE USER)
+  // ------------------------------------------------------------------------
+  function initAdminUsersPage() {
+    apiFetch('/api/admin/overview/').then(function (d) { syncAdminBadges(d.badges); }).catch(function () {});
+
+    var tabs = qsa('[data-users-tab]');
+    var panelUsers = qs('#tab-panel-users');
+    var panelManage = qs('#tab-panel-manage');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var mode = tab.getAttribute('data-users-tab');
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (panelUsers) panelUsers.hidden = mode !== 'users';
+        if (panelManage) panelManage.hidden = mode !== 'manage';
+      });
+    });
+
+    var editModal = qs('#edit-user-modal');
+    var closeEdit = qs('#close-edit-user-modal');
+    if (closeEdit && editModal) {
+      closeEdit.addEventListener('click', function () { editModal.hidden = true; });
+    }
+
+    var newEmpSel = qs('#new-teacher-emp-type');
+    var rateWrap = qs('#new-teacher-rate-wrap');
+    var salWrap = qs('#new-teacher-salary-wrap');
+    if (newEmpSel && rateWrap && salWrap) {
+      newEmpSel.addEventListener('change', function () {
+        var isSal = newEmpSel.value === 'salaried';
+        rateWrap.hidden = isSal;
+        salWrap.hidden = !isSal;
+      });
+    }
+
+    async function loadUsers() {
+      try {
+        var data = await apiFetch('/api/admin/users/');
+        if (qs('#users-admins-tbody')) {
+          qs('#users-admins-tbody').innerHTML = data.admins.map(function (a) {
+            return '<tr><td><strong>' + escapeHtml(a.full_name) + '</strong></td><td>' + escapeHtml(a.email) +
+              '</td><td class="price-mono">' + escapeHtml(a.phone || '—') + '</td><td><span class="badge ' +
+              (a.is_active ? 'badge-success' : 'badge-error') + '">' + (a.is_active ? 'Active' : 'Inactive') + '</span></td></tr>';
+          }).join('') || '<tr><td colspan="4">No admins.</td></tr>';
+        }
+        if (qs('#users-teachers-tbody')) {
+          qs('#users-teachers-tbody').innerHTML = data.teachers.map(function (t) {
+            var comp = t.employment_type === 'salaried'
+              ? ('Salaried: ' + escapeHtml(t.fixed_salary) + ' ETB/mo')
+              : ('Part-time: ' + escapeHtml(t.rate_per_lesson) + ' ETB/class');
+            return '<tr><td><strong>' + escapeHtml(t.full_name) + '</strong></td><td>' + escapeHtml(t.email) +
+              '</td><td class="price-mono">' + escapeHtml(t.phone || '—') + '</td><td>' + comp + '</td><td><span class="badge ' +
+              (t.is_active ? 'badge-success' : 'badge-error') + '">' + (t.is_active ? 'Active' : 'Inactive') + '</span></td></tr>';
+          }).join('') || '<tr><td colspan="5">No teachers.</td></tr>';
+        }
+        if (qs('#users-students-tbody')) {
+          qs('#users-students-tbody').innerHTML = data.students.map(function (s) {
+            return '<tr><td><strong>' + escapeHtml(s.full_name) + '</strong></td><td>' + escapeHtml(s.email) +
+              '</td><td class="price-mono">' + escapeHtml(s.phone || '—') + '</td><td>' + escapeHtml(s.assigned_teacher) +
+              ' • ' + escapeHtml(s.group_name) + '</td><td><span class="badge ' +
+              (s.is_active ? 'badge-success' : 'badge-error') + '">' + (s.is_active ? 'Active' : 'Inactive') + '</span></td></tr>';
+          }).join('') || '<tr><td colspan="5">No students.</td></tr>';
+        }
+
+        var allUsers = []
+          .concat(data.admins.map(function (u) { return Object.assign({ role: 'admin', comp: '—' }, u); }))
+          .concat(data.teachers.map(function (u) {
+            var comp = u.employment_type === 'salaried' ? (u.fixed_salary + ' ETB/mo') : (u.rate_per_lesson + ' ETB/class');
+            return Object.assign({ role: 'teacher', comp: comp }, u);
+          }))
+          .concat(data.students.map(function (u) { return Object.assign({ role: 'student', comp: '—' }, u); }));
+
+        var manageBody = qs('#manage-users-tbody');
+        if (manageBody) {
+          manageBody.innerHTML = allUsers.map(function (u) {
+            return '<tr><td><span class="badge badge-neutral">' + escapeHtml(u.role.toUpperCase()) + '</span></td>' +
+              '<td><strong>' + escapeHtml(u.full_name) + '</strong></td><td>' + escapeHtml(u.email) + '</td>' +
+              '<td class="price-mono">' + escapeHtml(u.phone || '—') + '</td><td>' + escapeHtml(u.comp) + '</td>' +
+              '<td style="display:flex;gap:6px;">' +
+              '<button type="button" class="btn btn-secondary btn-sm edit-usr-btn" data-id="' + u.id + '" data-role="' + u.role + '">Edit</button>' +
+              '<button type="button" class="btn btn-danger-outline btn-sm del-usr-btn" data-id="' + u.id + '" data-name="' + escapeHtml(u.full_name) + '">Delete</button>' +
+              '</td></tr>';
+          }).join('');
+
+          qsa('.edit-usr-btn', manageBody).forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var uid = parseInt(btn.getAttribute('data-id'), 10);
+              var found = allUsers.find(function (x) { return x.id === uid; });
+              if (!found || !editModal) return;
+              qs('#edit-user-id').value = found.id;
+              qs('#edit-user-role').value = found.role;
+              qs('#edit-user-name').value = found.full_name;
+              qs('#edit-user-email').value = found.email;
+              qs('#edit-user-phone').value = found.phone || '';
+              var tFields = qs('#edit-teacher-fields');
+              if (tFields) {
+                tFields.hidden = found.role !== 'teacher';
+                if (found.role === 'teacher') {
+                  qs('#edit-user-emp-type').value = found.employment_type || 'part_time';
+                  qs('#edit-user-rate').value = found.rate_per_lesson || '0';
+                  qs('#edit-user-salary').value = found.fixed_salary || '0';
+                }
+              }
+              editModal.hidden = false;
+            });
+          });
+
+          qsa('.del-usr-btn', manageBody).forEach(function (btn) {
+            btn.addEventListener('click', async function () {
+              var name = btn.getAttribute('data-name');
+              if (!global.confirm('Delete or deactivate user ' + name + '?')) return;
+              try {
+                var r = await apiFetch('/api/admin/users/' + btn.getAttribute('data-id') + '/delete/', { method: 'POST' });
+                showToast(r.deleted ? 'User deleted.' : 'User has existing records and was deactivated.');
+                loadUsers();
+              } catch (err) {
+                showToast(err.message);
+              }
+            });
+          });
+        }
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    var editForm = qs('#edit-user-form');
+    if (editForm) {
+      editForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var uid = qs('#edit-user-id').value;
+        var role = qs('#edit-user-role').value;
+        var body = {
+          full_name: qs('#edit-user-name').value.trim(),
+          email: qs('#edit-user-email').value.trim(),
+          phone: qs('#edit-user-phone').value.trim(),
+        };
+        if (role === 'teacher') {
+          body.employment_type = qs('#edit-user-emp-type').value;
+          body.rate_per_lesson = qs('#edit-user-rate').value;
+          body.fixed_salary = qs('#edit-user-salary').value;
+        }
+        try {
+          await apiFetch('/api/admin/users/' + uid + '/update/', { method: 'POST', body: body });
+          showToast('User updated!');
+          if (editModal) editModal.hidden = true;
+          loadUsers();
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+    }
+
+    var addTeacherForm = qs('#admin-add-teacher-form');
+    if (addTeacherForm) {
+      addTeacherForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var empType = newEmpSel ? newEmpSel.value : 'part_time';
+        try {
+          await apiFetch('/api/admin/teachers/', {
+            method: 'POST',
+            body: {
+              full_name: qs('#new-teacher-name').value.trim(),
+              email: qs('#new-teacher-email').value.trim(),
+              phone: qs('#new-teacher-phone').value.trim(),
+              employment_type: empType,
+              rate_per_lesson: qs('#new-teacher-rate') ? qs('#new-teacher-rate').value : 0,
+              fixed_salary: qs('#new-teacher-salary') ? qs('#new-teacher-salary').value : 0,
+              password: qs('#new-teacher-password').value,
+            },
+          });
+          showToast('Teacher added!');
+          addTeacherForm.reset();
+          loadUsers();
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+    }
+
+    var signupStuForm = qs('#admin-signup-student-form');
+    if (signupStuForm) {
+      signupStuForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        try {
+          await apiFetch('/api/admin/students/', {
+            method: 'POST',
+            body: {
+              full_name: qs('#admin-stu-name').value.trim(),
+              email: qs('#admin-stu-email').value.trim(),
+              phone: qs('#admin-stu-phone').value.trim(),
+              mode: qs('#admin-stu-mode').value,
+              password: qs('#admin-stu-password').value,
+            },
+          });
+          showToast('Student added!');
+          signupStuForm.reset();
+          loadUsers();
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+    }
+
+    var addAdminForm = qs('#admin-add-admin-form');
+    if (addAdminForm) {
+      addAdminForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        try {
+          await apiFetch('/api/admin/admins/', {
+            method: 'POST',
+            body: {
+              full_name: qs('#new-admin-name').value.trim(),
+              email: qs('#new-admin-email').value.trim(),
+              phone: qs('#new-admin-phone').value.trim(),
+              password: qs('#new-admin-password').value,
+            },
+          });
+          showToast('Admin added!');
+          addAdminForm.reset();
+          loadUsers();
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+    }
+
+    loadUsers();
+  }
+
+  // ------------------------------------------------------------------------
+  // Admin: Appointments & Custom Schedules
+  // ------------------------------------------------------------------------
+  function initAdminAppointmentsPage() {
+    apiFetch('/api/admin/overview/').then(function (d) { syncAdminBadges(d.badges); }).catch(function () {});
+
+    async function loadAppointmentsData() {
+      try {
+        var tData = await apiFetch('/api/admin/teachers/');
+        var sData = await apiFetch('/api/admin/students/');
+        var aData = await apiFetch('/api/admin/appointments/');
+
+        var tSel = qs('#assign-teacher-select');
+        if (tSel) {
+          tSel.innerHTML = tData.teachers.map(function (t) {
+            return '<option value="' + t.id + '">' + escapeHtml(t.full_name) + ' (' + t.active_groups_count + ' active • ' + t.availability + ')</option>';
+          }).join('') || '<option value="">No teachers yet</option>';
+        }
+        var sSel = qs('#assign-student-select');
+        if (sSel) {
+          sSel.innerHTML = sData.students.map(function (s) {
+            var tag = s.is_assigned ? 'Assigned' : ('Unassigned • ' + s.requested_mode);
+            return '<option value="' + s.id + '">' + escapeHtml(s.full_name) + ' (' + tag + ')</option>';
+          }).join('') || '<option value="">No students yet</option>';
+        }
+        var tbody = qs('#admin-appointments-tbody');
+        if (tbody) {
+          tbody.innerHTML = aData.appointments.map(function (a) {
+            return '<tr><td><strong>' + escapeHtml(a.name) + '</strong><br><span style="font-size:11px;">' + escapeHtml(a.mode) + '</span></td>' +
+              '<td>' + escapeHtml(a.teacher_name) + '</td>' +
+              '<td class="price-mono" style="font-size:12px;">' + escapeHtml(a.schedule_summary) + '</td>' +
+              '<td class="price-mono">' + a.enrolled_count + ' / ' + a.capacity + '</td></tr>';
+          }).join('') || '<tr><td colspan="4">No appointments created yet.</td></tr>';
+        }
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    var modeSel = qs('#assign-mode-select');
+    var limitWrap = qs('#assign-group-limit-wrap');
+    if (modeSel && limitWrap) {
+      modeSel.addEventListener('change', function () { limitWrap.hidden = modeSel.value === 'private'; });
+      limitWrap.hidden = modeSel.value === 'private';
+    }
+
+    var assignForm = qs('#admin-assign-student-form');
+    if (assignForm) {
+      var startInput = qs('#assign-start-date');
+      if (startInput && !startInput.value) startInput.value = new Date().toISOString().slice(0, 10);
+      assignForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var conflictBox = qs('#assign-conflict-box');
+        if (conflictBox) conflictBox.hidden = true;
+
+        var slots = {};
+        qsa('.sched-day-cb:checked').forEach(function (cb) {
+          var day = cb.value;
+          var timeInp = qs('.sched-day-time[data-day="' + day + '"]');
+          if (timeInp && timeInp.value) slots[day] = timeInp.value;
+        });
+        if (!Object.keys(slots).length) {
+          showToast('Please select at least one day and time.');
+          return;
+        }
+
+        try {
+          var res = await fetch('/api/admin/assign/', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+            body: JSON.stringify({
+              student_id: qs('#assign-student-select').value,
+              teacher_id: qs('#assign-teacher-select').value,
+              mode: qs('#assign-mode-select').value,
+              capacity: qs('#assign-group-limit') ? qs('#assign-group-limit').value : 6,
+              group_name: qs('#assign-group-name').value.trim(),
+              start_date: qs('#assign-start-date').value,
+              schedule_slots: slots,
+              lesson_count: qs('#assign-lesson-count').value,
+            }),
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (res.status === 409 && conflictBox) {
+            var html = '<strong>' + escapeHtml(data.error || 'Teacher unavailable') + '</strong><ul style="margin:6px 0 0 16px;font-size:12px;">';
+            (data.conflicts || []).forEach(function (c) {
+              html += '<li>' + escapeHtml(c.reason) + ' ';
+              var sugs = (data.suggestions && data.suggestions[c.day]) || [];
+              if (sugs.length) {
+                html += 'Suggested: ' + sugs.map(function (t) {
+                  return '<button type="button" class="btn btn-secondary btn-sm apply-sugg-btn" data-day="' + escapeHtml(c.day) + '" data-time="' + escapeHtml(t) + '" style="padding:2px 8px;font-size:11px;margin:2px;">' + escapeHtml(t) + '</button>';
+                }).join(' ');
+              }
+              html += '</li>';
+            });
+            html += '</ul>';
+            conflictBox.innerHTML = html;
+            conflictBox.hidden = false;
+            qsa('.apply-sugg-btn', conflictBox).forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                var d = btn.getAttribute('data-day');
+                var t = btn.getAttribute('data-time');
+                var inp = qs('.sched-day-time[data-day="' + d + '"]');
+                if (inp) inp.value = t;
+                showToast('Applied suggested time ' + t + ' for ' + d.toUpperCase());
+              });
+            });
+            return;
+          }
+          if (!res.ok) throw new Error(data.error || 'Assignment failed');
+          showToast('Assigned! Generated ' + data.lessons_created + ' recurring lessons (limit: ' + data.capacity + ').');
+          loadAppointmentsData();
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+    }
+
+    loadAppointmentsData();
+  }
+
   function initAdminGroupsPage() {
     apiFetch('/api/admin/overview/').then(function (d) { syncAdminBadges(d.badges); }).catch(function () {});
 
@@ -784,15 +1169,20 @@
         var tList = qs('#admin-teachers-list');
         if (tList) {
           tList.innerHTML = tData.teachers.map(function (t) {
+            var isSal = t.employment_type === 'salaried';
+            var val = isSal ? t.fixed_salary : t.rate_per_lesson;
             return (
               '<article class="surface-card stack-xs">' +
               '<div class="summary-row"><strong>' + escapeHtml(t.full_name) + '</strong>' +
-              '<span class="badge ' + (t.availability === 'Available' ? 'badge-success' : 'badge-warning') + '">' + escapeHtml(t.availability) + '</span></div>' +
+              '<span class="badge ' + (isSal ? 'badge-primary' : 'badge-neutral') + '">' + (isSal ? 'Salaried' : 'Part-time') + '</span></div>' +
               '<span style="font-size:12px;color:var(--on-surface-variant);">' + escapeHtml(t.email) + ' • ' + escapeHtml(t.phone) + '</span>' +
-              '<span style="font-size:12px;">Active classes: ' + t.active_groups_count + '</span>' +
-              '<div style="display:flex;gap:6px;align-items:center;margin-top:4px;">' +
-              '<input type="number" min="0" step="50" class="input-control input-control--mono teacher-rate-input" data-id="' + t.id + '" value="' + escapeHtml(t.rate_per_lesson) + '" style="max-width:120px;padding:6px 8px;font-size:12px;" />' +
-              '<button type="button" class="btn btn-secondary btn-sm save-teacher-rate-btn" data-id="' + t.id + '">Save Rate (ETB)</button>' +
+              '<span style="font-size:12px;">Active classes: ' + t.active_groups_count + ' (' + escapeHtml(t.availability) + ')</span>' +
+              '<div style="display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap;">' +
+              '<select class="input-control teacher-emp-select" data-id="' + t.id + '" style="max-width:130px;padding:6px 8px;font-size:12px;">' +
+              '<option value="part_time"' + (isSal ? '' : ' selected') + '>Part-time</option>' +
+              '<option value="salaried"' + (isSal ? ' selected' : '') + '>Salaried</option></select>' +
+              '<input type="number" min="0" step="50" class="input-control input-control--mono teacher-rate-input" data-id="' + t.id + '" value="' + escapeHtml(val) + '" style="max-width:110px;padding:6px 8px;font-size:12px;" />' +
+              '<button type="button" class="btn btn-secondary btn-sm save-teacher-rate-btn" data-id="' + t.id + '">Save</button>' +
               '</div></article>'
             );
           }).join('');
@@ -800,13 +1190,21 @@
           qsa('.save-teacher-rate-btn', tList).forEach(function (btn) {
             btn.addEventListener('click', async function () {
               var tid = btn.getAttribute('data-id');
+              var empSel = qs('.teacher-emp-select[data-id="' + tid + '"]', tList);
               var inp = qs('.teacher-rate-input[data-id="' + tid + '"]', tList);
+              var empType = empSel ? empSel.value : 'part_time';
+              var amt = inp ? inp.value : 0;
               try {
                 await apiFetch('/api/admin/teachers/' + tid + '/rate/', {
                   method: 'POST',
-                  body: { rate_per_lesson: inp ? inp.value : 0 },
+                  body: {
+                    employment_type: empType,
+                    rate_per_lesson: empType === 'part_time' ? amt : 0,
+                    fixed_salary: empType === 'salaried' ? amt : 0,
+                  },
                 });
-                showToast('Teacher rate updated!');
+                showToast('Teacher compensation updated!');
+                loadGroupsData();
               } catch (err) {
                 showToast(err.message);
               }
@@ -833,10 +1231,22 @@
       }
     }
 
+    var newEmpSel = qs('#new-teacher-emp-type');
+    var rateWrap = qs('#new-teacher-rate-wrap');
+    var salWrap = qs('#new-teacher-salary-wrap');
+    if (newEmpSel && rateWrap && salWrap) {
+      newEmpSel.addEventListener('change', function () {
+        var isSal = newEmpSel.value === 'salaried';
+        rateWrap.hidden = isSal;
+        salWrap.hidden = !isSal;
+      });
+    }
+
     var addTeacherForm = qs('#admin-add-teacher-form');
     if (addTeacherForm) {
       addTeacherForm.addEventListener('submit', async function (e) {
         e.preventDefault();
+        var empType = newEmpSel ? newEmpSel.value : 'part_time';
         try {
           await apiFetch('/api/admin/teachers/', {
             method: 'POST',
@@ -844,7 +1254,9 @@
               full_name: qs('#new-teacher-name').value.trim(),
               email: qs('#new-teacher-email').value.trim(),
               phone: qs('#new-teacher-phone').value.trim(),
-              rate_per_lesson: qs('#new-teacher-rate').value,
+              employment_type: empType,
+              rate_per_lesson: qs('#new-teacher-rate') ? qs('#new-teacher-rate').value : 0,
+              fixed_salary: qs('#new-teacher-salary') ? qs('#new-teacher-salary').value : 0,
               password: qs('#new-teacher-password').value,
             },
           });
@@ -903,6 +1315,15 @@
       });
     }
 
+    var modeSel = qs('#assign-mode-select');
+    var limitWrap = qs('#assign-group-limit-wrap');
+    if (modeSel && limitWrap) {
+      modeSel.addEventListener('change', function () {
+        limitWrap.hidden = modeSel.value === 'private';
+      });
+      limitWrap.hidden = modeSel.value === 'private';
+    }
+
     var assignForm = qs('#admin-assign-student-form');
     if (assignForm) {
       var startInput = qs('#assign-start-date');
@@ -911,21 +1332,72 @@
       }
       assignForm.addEventListener('submit', async function (e) {
         e.preventDefault();
+        var conflictBox = qs('#assign-conflict-box');
+        if (conflictBox) conflictBox.hidden = true;
+
+        var slots = {};
+        qsa('.sched-day-cb:checked').forEach(function (cb) {
+          var day = cb.value;
+          var timeInp = qs('.sched-day-time[data-day="' + day + '"]');
+          if (timeInp && timeInp.value) {
+            slots[day] = timeInp.value;
+          }
+        });
+        if (!Object.keys(slots).length) {
+          showToast('Please select at least one day and time.');
+          return;
+        }
+
         try {
-          var res = await apiFetch('/api/admin/assign/', {
+          var res = await fetch('/api/admin/assign/', {
             method: 'POST',
-            body: {
+            credentials: 'same-origin',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRFToken': getCookie('csrftoken'),
+            },
+            body: JSON.stringify({
               student_id: qs('#assign-student-select').value,
               teacher_id: qs('#assign-teacher-select').value,
               mode: qs('#assign-mode-select').value,
+              capacity: qs('#assign-group-limit') ? qs('#assign-group-limit').value : 6,
               group_name: qs('#assign-group-name').value.trim(),
               start_date: qs('#assign-start-date').value,
-              class_time: qs('#assign-class-time').value,
-              recurrence_days: qs('#assign-repeat-days').value,
+              schedule_slots: slots,
               lesson_count: qs('#assign-lesson-count').value,
-            },
+            }),
           });
-          showToast('Assigned! Generated ' + res.lessons_created + ' recurring lessons.');
+          var data = await res.json().catch(function () { return {}; });
+          if (res.status === 409 && conflictBox) {
+            var html = '<strong>' + escapeHtml(data.error || 'Teacher unavailable') + '</strong><ul style="margin:6px 0 0 16px;font-size:12px;">';
+            (data.conflicts || []).forEach(function (c) {
+              html += '<li>' + escapeHtml(c.reason) + ' ';
+              var sugs = (data.suggestions && data.suggestions[c.day]) || [];
+              if (sugs.length) {
+                html += 'Suggested: ' + sugs.map(function (t) {
+                  return '<button type="button" class="btn btn-secondary btn-sm apply-sugg-btn" data-day="' + escapeHtml(c.day) + '" data-time="' + escapeHtml(t) + '" style="padding:2px 8px;font-size:11px;margin:2px;">' + escapeHtml(t) + '</button>';
+                }).join(' ');
+              }
+              html += '</li>';
+            });
+            html += '</ul>';
+            conflictBox.innerHTML = html;
+            conflictBox.hidden = false;
+            qsa('.apply-sugg-btn', conflictBox).forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                var d = btn.getAttribute('data-day');
+                var t = btn.getAttribute('data-time');
+                var inp = qs('.sched-day-time[data-day="' + d + '"]');
+                if (inp) inp.value = t;
+                showToast('Applied suggested time ' + t + ' for ' + d.toUpperCase());
+              });
+            });
+            return;
+          }
+          if (!res.ok) {
+            throw new Error(data.error || 'Assignment failed');
+          }
+          showToast('Assigned! Generated ' + data.lessons_created + ' recurring lessons (limit: ' + data.capacity + ').');
           loadGroupsData();
         } catch (err) {
           showToast(err.message);
@@ -938,6 +1410,45 @@
 
   function initAdminPaymentsPage() {
     apiFetch('/api/admin/overview/').then(function (d) { syncAdminBadges(d.badges); }).catch(function () {});
+
+    async function loadSalaryReminder() {
+      try {
+        var r = await apiFetch('/api/admin/salary-reminder/');
+        if (qs('#salary-reminder-date') && r.reminder_date) qs('#salary-reminder-date').value = r.reminder_date;
+        if (qs('#salary-reminder-note') && r.note) qs('#salary-reminder-note').value = r.note;
+        var banner = qs('#salary-reminder-banner');
+        if (banner) {
+          if (r.is_due) {
+            banner.textContent = 'Salary Reminder Due (' + r.reminder_date + '): Teacher salary payouts are due' +
+              (r.note ? (' — ' + r.note) : '') + '. Pending payouts: ' + r.pending_payouts + '.';
+            banner.hidden = false;
+          } else {
+            banner.hidden = true;
+          }
+        }
+      } catch (e) {}
+    }
+
+    var remForm = qs('#salary-reminder-form');
+    if (remForm) {
+      remForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        try {
+          await apiFetch('/api/admin/salary-reminder/', {
+            method: 'POST',
+            body: {
+              reminder_date: qs('#salary-reminder-date').value,
+              note: qs('#salary-reminder-note').value.trim(),
+            },
+          });
+          showToast('Salary reminder date saved!');
+          loadSalaryReminder();
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+    }
+    loadSalaryReminder();
 
     apiFetch('/api/pricing/').then(function (p) {
       if (qs('#admin-price-group')) qs('#admin-price-group').value = p.group_monthly_price;
@@ -963,13 +1474,40 @@
       });
     }
 
+    async function previewPayout() {
+      var tid = qs('#payout-teacher-select') ? qs('#payout-teacher-select').value : '';
+      var ps = qs('#payout-start') ? qs('#payout-start').value : '';
+      var pe = qs('#payout-end') ? qs('#payout-end').value : '';
+      var info = qs('#payout-breakdown');
+      if (!tid || !ps || !pe) return;
+      try {
+        var res = await apiFetch('/api/admin/payouts/preview/?teacher_id=' + encodeURIComponent(tid) + '&period_start=' + encodeURIComponent(ps) + '&period_end=' + encodeURIComponent(pe));
+        if (qs('#payout-amount')) qs('#payout-amount').value = res.total_amount;
+        if (info) info.textContent = res.breakdown;
+      } catch (e) {
+        if (info) info.textContent = '';
+      }
+    }
+
     apiFetch('/api/admin/teachers/').then(function (tData) {
       var sel = qs('#payout-teacher-select');
       if (sel) {
         sel.innerHTML = tData.teachers.map(function (t) {
-          return '<option value="' + t.id + '">' + escapeHtml(t.full_name) + ' (' + escapeHtml(t.rate_per_lesson) + ' ETB/lesson)</option>';
+          var label = t.employment_type === 'salaried'
+            ? ('Salaried: ' + t.fixed_salary + ' ETB/mo')
+            : ('Part-time: ' + t.rate_per_lesson + ' ETB/class');
+          return '<option value="' + t.id + '">' + escapeHtml(t.full_name) + ' (' + escapeHtml(label) + ')</option>';
         }).join('') || '<option value="">No teachers yet</option>';
+        sel.addEventListener('change', previewPayout);
       }
+      var today = new Date();
+      var startDefault = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().slice(0, 10);
+      var endDefault = today.toISOString().slice(0, 10);
+      if (qs('#payout-start') && !qs('#payout-start').value) qs('#payout-start').value = startDefault;
+      if (qs('#payout-end') && !qs('#payout-end').value) qs('#payout-end').value = endDefault;
+      if (qs('#payout-start')) qs('#payout-start').addEventListener('change', previewPayout);
+      if (qs('#payout-end')) qs('#payout-end').addEventListener('change', previewPayout);
+      previewPayout();
     }).catch(function () {});
 
     async function loadPayouts() {
@@ -1209,6 +1747,7 @@
     var page = document.body.getAttribute('data-page');
     switch (page) {
       case 'login': initLoginPage(); break;
+      case 'change-password': initChangePasswordPage(); break;
       case 'enrollment': initEnrollmentPage(); break;
       case 'student-home': initStudentHomePage(); break;
       case 'class-history': initClassHistoryPage(); break;
@@ -1218,7 +1757,9 @@
       case 'teacher-reports': initTeacherReportsPage(); break;
       case 'teacher-comments': initTeacherCommentsPage(); break;
       case 'admin-dashboard': initAdminDashboardPage(); break;
-      case 'admin-groups': initAdminGroupsPage(); break;
+      case 'admin-users': initAdminUsersPage(); break;
+      case 'admin-appointments': initAdminAppointmentsPage(); break;
+      case 'admin-groups': initAdminAppointmentsPage(); break;
       case 'admin-payments': initAdminPaymentsPage(); break;
       case 'admin-lesson-plans': initAdminLessonPlansPage(); break;
       case 'admin-approvals': initAdminApprovalsPage(); break;
