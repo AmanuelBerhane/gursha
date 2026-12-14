@@ -8,26 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/static/css/gursha.css" />
-    <script defer src="/static/js/gursha-data.js"></script>
     <script defer src="/static/js/gursha-app.js"></script>
   </head>
   <body data-page="admin-groups">
-    <header class="portal-switcher" aria-label="Pages navigation">
-      <div class="portal-switcher__inner">
-        <div class="portal-switcher__tabs">
-          <span class="portal-switcher__label">Gursha Pages:</span>
-          <a href="/templates/login.html" class="switcher-btn">Login</a>
-          <a href="/templates/enrollment.html" class="switcher-btn">Enrollment</a>
-          <a href="/templates/student_home.html" class="switcher-btn">Student Home</a>
-          <a href="/templates/class_history.html" class="switcher-btn">Class History</a>
-          <a href="/templates/teacher_classes.html" class="switcher-btn">Teacher Classes</a>
-          <a href="/templates/teacher_students.html" class="switcher-btn">Assigned Students</a>
-          <a href="/templates/admin_dashboard.html" class="switcher-btn is-active">Admin</a>
-        </div>
-        <button type="button" class="reset-demo-btn" id="reset-demo-btn">Reset demo</button>
-      </div>
-    </header>
-
     <div class="admin-layout">
       <aside class="admin-sidebar" aria-label="Admin navigation">
         <div class="stack-md">
@@ -40,40 +23,40 @@
           </div>
 
           <nav class="admin-nav">
-            <a href="/templates/admin_dashboard.html" class="admin-nav-btn">
+            <a href="/portal-admin/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg>
                 <span>Overview</span>
               </span>
             </a>
-            <a href="/templates/admin_approvals.html" class="admin-nav-btn">
+            <a href="/portal-admin/approvals/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6M22 11h-6" /></svg>
                 <span>Approvals</span>
               </span>
               <span id="admin-badge-approvals" class="badge badge-warning tabular-nums">4</span>
             </a>
-            <a href="/templates/admin_lesson_plans.html" class="admin-nav-btn">
+            <a href="/portal-admin/lesson-plans/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg>
                 <span>Lesson Plans</span>
               </span>
               <span id="admin-badge-lesson-plans" class="badge badge-warning tabular-nums">1</span>
             </a>
-            <a href="/templates/admin_payments.html" class="admin-nav-btn">
+            <a href="/portal-admin/payments/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></svg>
                 <span>Payments</span>
               </span>
               <span id="admin-badge-payments" class="badge badge-warning tabular-nums">3</span>
             </a>
-            <a href="/templates/admin_groups.html" class="admin-nav-btn is-active">
+            <a href="/portal-admin/groups/" class="admin-nav-btn is-active">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
                 <span>Groups &amp; Teachers</span>
               </span>
             </a>
-            <a href="/templates/admin_inbox.html" class="admin-nav-btn">
+            <a href="/portal-admin/inbox/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
                 <span>Inbox</span>
@@ -90,6 +73,7 @@
             <span style="font-size:11px;color:var(--on-surface-variant);">Academic Director</span>
           </div>
         </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-full logout-btn" style="margin-top:8px;">Sign out</button>
       </aside>
 
       <main class="admin-workspace">
@@ -105,13 +89,13 @@
           </div>
         </header>
 
-        <!-- Admin Forms: Add Teacher + Assign Student to Teacher -->
-        <section class="admin-two-col-forms" aria-label="Teacher and Assignment Controls">
+        <!-- Admin Forms: Add Teacher, Add Admin, Sign Up Student, Appoint Recurring Schedule -->
+        <section class="admin-two-col-forms" aria-label="Staff and Student Onboarding">
           <article class="surface-card">
             <div class="stack-xs">
               <span class="badge badge-primary" style="align-self:flex-start;">Staff Onboarding</span>
               <h2 class="headline-sm">Add New Teacher</h2>
-              <p style="font-size:12px;color:var(--on-surface-variant);">Create an instructor profile so Admin can assign students and groups to them.</p>
+              <p style="font-size:12px;color:var(--on-surface-variant);">Create an instructor account so they can log in and receive student assignments.</p>
             </div>
             <form id="admin-add-teacher-form" class="stack-sm">
               <div class="two-col-mini">
@@ -120,72 +104,166 @@
                   <input id="new-teacher-name" type="text" placeholder="e.g., Bereket Tesfaye" class="input-control" required />
                 </label>
                 <label class="field-group">
-                  <span class="field-label">Courses / Specialty</span>
-                  <input id="new-teacher-specialty" type="text" placeholder="e.g., IELTS &amp; Business English" class="input-control" required />
-                </label>
-              </div>
-              <div class="two-col-mini">
-                <label class="field-group">
                   <span class="field-label">Email address</span>
                   <input id="new-teacher-email" type="email" placeholder="bereket@gurshaenglish.et" class="input-control" required />
                 </label>
-                <label class="field-group">
-                  <span class="field-label">Phone number</span>
-                  <input id="new-teacher-phone" type="tel" placeholder="+251 911 45 80 12" class="input-control input-control--mono" required />
-                </label>
               </div>
               <div class="two-col-mini">
                 <label class="field-group">
-                  <span class="field-label">Google Meet room link</span>
-                  <input id="new-teacher-meet" type="text" placeholder="meet.google.com/gur-ber-101" class="input-control input-control--mono" required />
+                  <span class="field-label">Phone number</span>
+                  <div class="input-wrap" style="display:flex;align-items:center;">
+                    <span style="padding:0 10px;font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--primary);border-right:1px solid var(--outline-variant);user-select:none;">+251</span>
+                    <input id="new-teacher-phone" type="tel" inputmode="tel" placeholder="911 45 80 12" class="input-control input-control--mono" style="border-left:none;flex:1;" />
+                  </div>
                 </label>
                 <label class="field-group">
                   <span class="field-label">Rate per class (ETB)</span>
                   <input id="new-teacher-rate" type="number" min="300" step="50" value="700" class="input-control input-control--mono" required />
                 </label>
               </div>
-              <button type="submit" class="btn btn-primary btn-full">Add Teacher to Gursha</button>
+              <label class="field-group">
+                <span class="field-label">Temporary password</span>
+                <input id="new-teacher-password" type="password" value="GurshaTeacher123!" class="input-control" required />
+              </label>
+              <button type="submit" class="btn btn-primary btn-full">Add Teacher</button>
             </form>
           </article>
 
           <article class="surface-card">
             <div class="stack-xs">
-              <span class="badge badge-success" style="align-self:flex-start;">Placement</span>
-              <h2 class="headline-sm">Assign Student to Teacher</h2>
-              <p style="font-size:12px;color:var(--on-surface-variant);">Assign any signed-up student to a teacher as a Group Class or Personal 1-to-1.</p>
+              <span class="badge badge-success" style="align-self:flex-start;">Assisted Registration</span>
+              <h2 class="headline-sm">Sign Up Student (Admin)</h2>
+              <p style="font-size:12px;color:var(--on-surface-variant);">Register a student who has no internet access or needs help signing up.</p>
             </div>
-            <form id="admin-assign-student-form" class="stack-sm">
-              <label class="field-group">
-                <span class="field-label">Select signed-up student</span>
-                <select id="assign-student-select" class="input-control" required></select>
-              </label>
-
+            <form id="admin-signup-student-form" class="stack-sm">
               <div class="two-col-mini">
                 <label class="field-group">
-                  <span class="field-label">Assign to teacher</span>
-                  <select id="assign-teacher-select" class="input-control" required></select>
+                  <span class="field-label">Student full name</span>
+                  <input id="admin-stu-name" type="text" placeholder="e.g., Abebe Kebede" class="input-control" required />
                 </label>
                 <label class="field-group">
-                  <span class="field-label">Class mode</span>
-                  <select id="assign-mode-select" class="input-control">
-                    <option value="Group Class">Group Class</option>
-                    <option value="Private 1-to-1">Personal (Private 1-to-1)</option>
+                  <span class="field-label">Email address</span>
+                  <input id="admin-stu-email" type="email" placeholder="abebe@gmail.com" class="input-control" required />
+                </label>
+              </div>
+              <div class="two-col-mini">
+                <label class="field-group">
+                  <span class="field-label">Phone number</span>
+                  <div class="input-wrap" style="display:flex;align-items:center;">
+                    <span style="padding:0 10px;font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--primary);border-right:1px solid var(--outline-variant);user-select:none;">+251</span>
+                    <input id="admin-stu-phone" type="tel" inputmode="tel" placeholder="911 22 33 44" class="input-control input-control--mono" style="border-left:none;flex:1;" />
+                  </div>
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Learning mode</span>
+                  <select id="admin-stu-mode" class="input-control">
+                    <option value="group">Group Class (2,400 ETB/mo)</option>
+                    <option value="private">Private 1-to-1 (4,800 ETB/mo)</option>
                   </select>
                 </label>
               </div>
+              <label class="field-group">
+                <span class="field-label">Initial password</span>
+                <input id="admin-stu-password" type="password" value="GurshaStudent123!" class="input-control" required />
+              </label>
+              <button type="submit" class="btn btn-primary btn-full">Create Student Account</button>
+            </form>
+          </article>
+        </section>
 
+        <section class="admin-two-col-forms" aria-label="Schedule Appointment and Admin Onboarding">
+          <article class="surface-card">
+            <div class="stack-xs">
+              <span class="badge badge-success" style="align-self:flex-start;">Recurring Placement</span>
+              <h2 class="headline-sm">Appoint Schedule &amp; Assign Student</h2>
+              <p style="font-size:12px;color:var(--on-surface-variant);">Shows available teachers and students. Generates recurring lessons automatically until a schedule change is requested.</p>
+            </div>
+            <form id="admin-assign-student-form" class="stack-sm">
               <div class="two-col-mini">
                 <label class="field-group">
-                  <span class="field-label">Group or personal room</span>
-                  <select id="assign-group-select" class="input-control"></select>
+                  <span class="field-label">Select student</span>
+                  <select id="assign-student-select" class="input-control" required></select>
                 </label>
                 <label class="field-group">
-                  <span class="field-label">Schedule time (EAT)</span>
-                  <input id="assign-schedule-input" type="text" value="6:00 PM EAT (Mon/Wed/Fri)" class="input-control" required />
+                  <span class="field-label">Select available teacher</span>
+                  <select id="assign-teacher-select" class="input-control" required></select>
                 </label>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-full">Confirm Teacher-Student Assignment</button>
+              <div class="two-col-mini">
+                <label class="field-group">
+                  <span class="field-label">Learning mode</span>
+                  <select id="assign-mode-select" class="input-control">
+                    <option value="group">Group Class</option>
+                    <option value="private">Private 1-to-1</option>
+                  </select>
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Group / room name (optional)</span>
+                  <input id="assign-group-name" type="text" placeholder="e.g., Group A - Morning" class="input-control" />
+                </label>
+              </div>
+
+              <div class="two-col-mini">
+                <label class="field-group">
+                  <span class="field-label">Start date</span>
+                  <input id="assign-start-date" type="date" class="input-control input-control--mono" required />
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Class time (EAT)</span>
+                  <input id="assign-class-time" type="time" value="16:00" class="input-control input-control--mono" required />
+                </label>
+              </div>
+
+              <div class="two-col-mini">
+                <label class="field-group">
+                  <span class="field-label">Repeat schedule</span>
+                  <select id="assign-repeat-days" class="input-control">
+                    <option value="mon,wed,fri">Mon / Wed / Fri (Repeating)</option>
+                    <option value="tue,thu,sat">Tue / Thu / Sat (Repeating)</option>
+                    <option value="mon,tue,wed,thu,fri">Daily Mon–Fri (Repeating)</option>
+                    <option value="sat,sun">Weekends Sat / Sun (Repeating)</option>
+                  </select>
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Recurring lessons count</span>
+                  <input id="assign-lesson-count" type="number" min="1" max="40" value="20" class="input-control input-control--mono" required />
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Appoint Recurring Schedule</button>
+            </form>
+          </article>
+
+          <article class="surface-card">
+            <div class="stack-xs">
+              <span class="badge badge-warning" style="align-self:flex-start;">Admin Access</span>
+              <h2 class="headline-sm">Add New Admin</h2>
+              <p style="font-size:12px;color:var(--on-surface-variant);">Only existing admins can create additional admin accounts.</p>
+            </div>
+            <form id="admin-add-admin-form" class="stack-sm">
+              <label class="field-group">
+                <span class="field-label">Admin full name</span>
+                <input id="new-admin-name" type="text" placeholder="e.g., Selamawit Bekele" class="input-control" required />
+              </label>
+              <div class="two-col-mini">
+                <label class="field-group">
+                  <span class="field-label">Email address</span>
+                  <input id="new-admin-email" type="email" placeholder="selam@gurshaenglish.et" class="input-control" required />
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Phone number</span>
+                  <div class="input-wrap" style="display:flex;align-items:center;">
+                    <span style="padding:0 10px;font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--primary);border-right:1px solid var(--outline-variant);user-select:none;">+251</span>
+                    <input id="new-admin-phone" type="tel" inputmode="tel" placeholder="911 55 66 77" class="input-control input-control--mono" style="border-left:none;flex:1;" />
+                  </div>
+                </label>
+              </div>
+              <label class="field-group">
+                <span class="field-label">Password</span>
+                <input id="new-admin-password" type="password" placeholder="Minimum 6 characters" class="input-control" required />
+              </label>
+              <button type="submit" class="btn btn-secondary btn-full">Create Admin Account</button>
             </form>
           </article>
         </section>

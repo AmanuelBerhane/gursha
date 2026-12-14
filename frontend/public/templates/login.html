@@ -8,26 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/static/css/gursha.css" />
-    <script defer src="/static/js/gursha-data.js"></script>
     <script defer src="/static/js/gursha-app.js"></script>
   </head>
   <body data-page="login">
-    <header class="portal-switcher" aria-label="Pages navigation">
-      <div class="portal-switcher__inner">
-        <div class="portal-switcher__tabs">
-          <span class="portal-switcher__label">Gursha Pages:</span>
-          <a href="/templates/login.html" class="switcher-btn is-active">Login</a>
-          <a href="/templates/enrollment.html" class="switcher-btn">Enrollment</a>
-          <a href="/templates/student_home.html" class="switcher-btn">Student Home</a>
-          <a href="/templates/class_history.html" class="switcher-btn">Class History</a>
-          <a href="/templates/teacher_classes.html" class="switcher-btn">Teacher Classes</a>
-          <a href="/templates/teacher_students.html" class="switcher-btn">Assigned Students</a>
-          <a href="/templates/admin_dashboard.html" class="switcher-btn">Admin</a>
-        </div>
-        <button type="button" class="reset-demo-btn" id="reset-demo-btn">Reset demo</button>
-      </div>
-    </header>
-
     <section class="auth-page">
       <div class="auth-grid">
         <aside class="auth-hero-col">
@@ -85,15 +68,6 @@
               <div id="forgot-note" class="alert-box alert-box--info" hidden>Check your inbox for a 6-digit Gursha English verification code.</div>
 
               <button type="submit" class="btn btn-primary btn-full">Log in to Gursha</button>
-
-              <div class="quick-demo-box">
-                <span class="quick-demo-box__label">Quick portal entry</span>
-                <div class="quick-demo-box__grid">
-                  <a href="/templates/student_home.html" class="quick-demo-btn" style="text-align:center;">Student</a>
-                  <a href="/templates/teacher_classes.html" class="quick-demo-btn" style="text-align:center;">Teacher</a>
-                  <a href="/templates/admin_dashboard.html" class="quick-demo-btn" style="text-align:center;">Admin</a>
-                </div>
-              </div>
             </form>
 
             <form id="form-signup" class="auth-form" hidden>
@@ -103,7 +77,10 @@
               </label>
               <label class="field-group">
                 <span class="field-label">Phone number</span>
-                <input id="signup-phone" type="tel" inputmode="tel" placeholder="+251 911 24 68 10" class="input-control input-control--mono" />
+                <div class="input-wrap" style="display:flex;align-items:center;">
+                  <span style="padding:0 10px;font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--primary);border-right:1px solid var(--outline-variant);user-select:none;">+251</span>
+                  <input id="signup-phone" type="tel" inputmode="tel" placeholder="911 24 68 10" class="input-control input-control--mono" style="border-left:none;flex:1;" />
+                </div>
               </label>
               <label class="field-group">
                 <span class="field-label">Email address (for Google Meet)</span>

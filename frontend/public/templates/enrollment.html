@@ -3,155 +3,111 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Student Enrollment &amp; Course Selection — Gursha English</title>
+    <title>Enrollment &amp; Pre-Payment — Gursha English</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/static/css/gursha.css" />
-    <script defer src="/static/js/gursha-data.js"></script>
     <script defer src="/static/js/gursha-app.js"></script>
   </head>
   <body data-page="enrollment">
-    <header class="portal-switcher" aria-label="Pages navigation">
-      <div class="portal-switcher__inner">
-        <div class="portal-switcher__tabs">
-          <span class="portal-switcher__label">Gursha Pages:</span>
-          <a href="/templates/login.html" class="switcher-btn">Login</a>
-          <a href="/templates/enrollment.html" class="switcher-btn is-active">Enrollment</a>
-          <a href="/templates/student_home.html" class="switcher-btn">Student Home</a>
-          <a href="/templates/class_history.html" class="switcher-btn">Class History</a>
-          <a href="/templates/teacher_classes.html" class="switcher-btn">Teacher Classes</a>
-          <a href="/templates/teacher_students.html" class="switcher-btn">Assigned Students</a>
-          <a href="/templates/admin_dashboard.html" class="switcher-btn">Admin</a>
-        </div>
-        <button type="button" class="reset-demo-btn" id="reset-demo-btn">Reset demo</button>
-      </div>
-    </header>
-
     <div class="app-shell">
       <header class="app-header">
         <div class="app-header__inner">
           <div class="app-header__brand">
-            <button type="button" id="onboarding-back-btn" class="icon-circle-btn" aria-label="Go back">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
-            </button>
             <img src="/static/images/gursha_english_logo.jpg" alt="Gursha English" class="app-header__logo" />
             <div class="app-header__titles">
               <span class="app-header__title">Student Enrollment</span>
-              <span id="onboarding-step-label" class="app-header__subtitle">Step 1 of 3 &bull; Course &amp; Mode</span>
+              <span id="onboarding-step-label" class="app-header__subtitle">Choose Learning Mode &amp; Attach Pre-Payment</span>
             </div>
           </div>
-          <span id="onboarding-student-label" style="font-size:12px;color:var(--on-surface-variant);font-weight:500;">Student: Hana Girma</span>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span id="onboarding-student-label" style="font-size:12px;color:var(--on-surface-variant);font-weight:500;"></span>
+            <button type="button" class="btn btn-secondary btn-sm logout-btn">Sign out</button>
+          </div>
         </div>
       </header>
 
       <main class="app-main">
-        <div class="onboarding-layout">
+        <form id="enrollment-payment-form" class="onboarding-layout" enctype="multipart/form-data">
           <div class="stack-md">
-            <!-- Step 1: Course & Learning Mode Selection -->
-            <div id="onboarding-step-1" class="stack-md">
-              <div class="stack-sm">
-                <div class="stack-xs">
-                  <h1 class="headline-md">Select a course</h1>
-                  <p class="body-muted">All courses include 20 live Google Meet lessons each month.</p>
-                </div>
-                <div id="course-options-list" class="stack-sm" role="radiogroup" aria-label="Course selection"></div>
+            <div class="stack-sm">
+              <div class="stack-xs">
+                <h1 class="headline-md">1. Choose your learning mode</h1>
+                <p class="body-muted">Select Group Class or Private 1-to-1. All plans include 20 live Google Meet classes per month.</p>
               </div>
+              <div id="mode-options-list" class="stack-sm" role="radiogroup" aria-label="Learning mode">
+                <label class="surface-card option-card is-selected" data-mode-card="group" style="cursor:pointer;">
+                  <div class="summary-row">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <input type="radio" name="mode" value="group" checked />
+                      <strong class="headline-sm">Group Class</strong>
+                    </div>
+                    <span class="price-mono" id="enroll-group-price" style="color:var(--primary);">2,400 ETB / mo</span>
+                  </div>
+                  <p class="body-muted" style="font-size:13px;">Up to 6 students at your level &bull; Fixed recurring weekly schedule &bull; Peer speaking practice.</p>
+                </label>
 
-              <div class="stack-sm">
-                <div class="stack-xs">
-                  <h2 class="headline-md">Choose learning mode</h2>
-                  <p class="body-muted">Monthly tuition is billed in ETB after your level evaluation.</p>
-                </div>
-                <div id="mode-options-list" class="stack-sm" role="radiogroup" aria-label="Learning mode"></div>
+                <label class="surface-card option-card" data-mode-card="private" style="cursor:pointer;">
+                  <div class="summary-row">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <input type="radio" name="mode" value="private" />
+                      <strong class="headline-sm">Private 1-to-1</strong>
+                    </div>
+                    <span class="price-mono" id="enroll-private-price" style="color:var(--primary);">4,800 ETB / mo</span>
+                  </div>
+                  <p class="body-muted" style="font-size:13px;">Dedicated teacher &bull; Personalized pace &bull; Flexible rescheduling when needed.</p>
+                </label>
               </div>
             </div>
 
-            <!-- Step 2: Student Details & Evaluation Slot -->
-            <div id="onboarding-step-2" class="stack-md" hidden>
+            <div class="surface-card stack-sm">
               <div class="stack-xs">
-                <h1 class="headline-md">Student details &amp; level check</h1>
-                <p class="body-muted">Confirm your contact details for Google Meet invites and choose a 15-minute evaluation slot.</p>
+                <span class="badge badge-primary" style="align-self:flex-start;">Pre-Payment Required</span>
+                <h2 class="headline-md">2. Pay &amp; attach screenshot</h2>
+                <p class="body-muted">Transfer your monthly tuition to our Telebirr (0911-000-001) or CBE (1000-1234-56789) account and attach the payment screenshot below for Admin verification.</p>
               </div>
 
-              <div class="surface-card">
-                <div class="two-col-mini">
-                  <label class="field-group">
-                    <span class="field-label">Full name</span>
-                    <input id="enroll-student-name" type="text" class="input-control" />
-                  </label>
-                  <label class="field-group">
-                    <span class="field-label">Phone number</span>
-                    <input id="enroll-student-phone" type="tel" class="input-control input-control--mono" />
-                  </label>
-                </div>
+              <div class="two-col-mini">
                 <label class="field-group">
-                  <span class="field-label">Google Meet email address</span>
-                  <input id="enroll-student-email" type="email" class="input-control" />
+                  <span class="field-label">Payment method</span>
+                  <select id="enroll-pay-method" name="method" class="input-control" required>
+                    <option value="Telebirr">Telebirr</option>
+                    <option value="CBE">Commercial Bank of Ethiopia (CBE)</option>
+                  </select>
+                </label>
+                <label class="field-group">
+                  <span class="field-label">Transaction reference</span>
+                  <input id="enroll-pay-ref" name="reference" type="text" placeholder="e.g., TXN-849201" class="input-control input-control--mono" required />
                 </label>
               </div>
 
-              <div class="stack-xs">
-                <span class="field-label">Choose evaluation slot (EAT)</span>
-                <div id="eval-slots-list" class="roster-grid"></div>
-              </div>
-
               <label class="field-group">
-                <span class="field-label">Primary English goal</span>
-                <textarea id="onboarding-goal-input" rows="3" class="input-control">Speak confidently in workplace meetings and client calls.</textarea>
+                <span class="field-label">Payment screenshot (PNG / JPG)</span>
+                <input id="enroll-pay-screenshot" name="screenshot" type="file" accept="image/*" class="input-control" required />
               </label>
-            </div>
 
-            <!-- Step 3: Confirmation -->
-            <div id="onboarding-step-3" class="stack-md" hidden>
-              <div class="stack-xs">
-                <h1 class="headline-md">Confirm your enrollment</h1>
-                <p class="body-muted">Submitting sends your enrollment to Academic Director Mekdes Alemu and opens your Student Home.</p>
-              </div>
-              <div class="surface-card surface-card--low">
-                <div class="summary-row" style="border-bottom:1px solid var(--outline-variant);padding-bottom:10px;"><span class="field-label">Course</span><strong id="confirm-course-val">General English</strong></div>
-                <div class="summary-row" style="border-bottom:1px solid var(--outline-variant);padding-bottom:10px;"><span class="field-label">Mode</span><strong id="confirm-mode-val">Group Class</strong></div>
-                <div class="summary-row" style="border-bottom:1px solid var(--outline-variant);padding-bottom:10px;"><span class="field-label">Evaluation Call</span><span id="confirm-slot-val" style="font-family:var(--font-mono);font-size:12px;color:var(--primary);"></span></div>
-                <div class="summary-row"><span class="field-label">Monthly Tuition</span><strong id="confirm-fee-val" class="price-mono" style="color:var(--primary);">2,400 ETB / month</strong></div>
-              </div>
-              <div class="alert-box alert-box--info" id="confirm-meet-email"></div>
+              <div id="enroll-error" class="alert-box alert-box--error" role="alert" hidden></div>
             </div>
           </div>
 
           <aside class="onboarding-summary-card">
             <h3 class="headline-sm">Enrollment summary</h3>
             <div class="stack-xs">
-              <strong id="desktop-summary-plan">General English &bull; Group Class</strong>
+              <strong id="desktop-summary-plan">Group Class</strong>
               <span style="font-size:12px;color:var(--on-surface-variant);">20 live Google Meet classes per month</span>
             </div>
             <div class="summary-row" style="border-top:1px solid var(--outline-variant);padding-top:12px;">
-              <span style="font-size:12px;color:var(--on-surface-variant);">Monthly fee</span>
+              <span style="font-size:12px;color:var(--on-surface-variant);">Monthly tuition</span>
               <span id="desktop-summary-price" class="price-mono" style="font-size:18px;color:var(--primary);">2,400 ETB</span>
             </div>
-            <button type="button" class="btn btn-primary btn-full onboarding-next-btn">
-              <span class="onboarding-cta-text">Continue to enrollment details</span>
+            <button type="submit" class="btn btn-primary btn-full" id="enroll-submit-btn">
+              <span>Submit Enrollment &amp; Payment</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
             </button>
           </aside>
-        </div>
+        </form>
       </main>
-
-      <footer class="mobile-sticky-footer">
-        <div class="summary-row">
-          <div class="stack-xs">
-            <strong id="mobile-summary-plan" style="font-size:12px;">General English &bull; Group Class</strong>
-            <span style="font-size:12px;color:var(--on-surface-variant);">20 live classes per month</span>
-          </div>
-          <div style="text-align:right;">
-            <span id="mobile-summary-price" class="price-mono" style="color:var(--primary);">2,400 ETB</span>
-            <span style="display:block;font-size:11px;color:var(--on-surface-variant);">per month</span>
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary btn-full onboarding-next-btn">
-          <span class="onboarding-cta-text">Continue to enrollment details</span>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-        </button>
-      </footer>
     </div>
 
     <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden>

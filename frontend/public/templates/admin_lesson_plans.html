@@ -8,26 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/static/css/gursha.css" />
-    <script defer src="/static/js/gursha-data.js"></script>
     <script defer src="/static/js/gursha-app.js"></script>
   </head>
   <body data-page="admin-lesson-plans">
-    <header class="portal-switcher" aria-label="Pages navigation">
-      <div class="portal-switcher__inner">
-        <div class="portal-switcher__tabs">
-          <span class="portal-switcher__label">Gursha Pages:</span>
-          <a href="/templates/login.html" class="switcher-btn">Login</a>
-          <a href="/templates/enrollment.html" class="switcher-btn">Enrollment</a>
-          <a href="/templates/student_home.html" class="switcher-btn">Student Home</a>
-          <a href="/templates/class_history.html" class="switcher-btn">Class History</a>
-          <a href="/templates/teacher_classes.html" class="switcher-btn">Teacher Classes</a>
-          <a href="/templates/teacher_students.html" class="switcher-btn">Assigned Students</a>
-          <a href="/templates/admin_dashboard.html" class="switcher-btn is-active">Admin</a>
-        </div>
-        <button type="button" class="reset-demo-btn" id="reset-demo-btn">Reset demo</button>
-      </div>
-    </header>
-
     <div class="admin-layout">
       <aside class="admin-sidebar" aria-label="Admin navigation">
         <div class="stack-md">
@@ -40,40 +23,40 @@
           </div>
 
           <nav class="admin-nav">
-            <a href="/templates/admin_dashboard.html" class="admin-nav-btn">
+            <a href="/portal-admin/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg>
                 <span>Overview</span>
               </span>
             </a>
-            <a href="/templates/admin_approvals.html" class="admin-nav-btn">
+            <a href="/portal-admin/approvals/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6M22 11h-6" /></svg>
                 <span>Approvals</span>
               </span>
               <span id="admin-badge-approvals" class="badge badge-warning tabular-nums">4</span>
             </a>
-            <a href="/templates/admin_lesson_plans.html" class="admin-nav-btn is-active">
+            <a href="/portal-admin/lesson-plans/" class="admin-nav-btn is-active">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg>
                 <span>Lesson Plans</span>
               </span>
               <span id="admin-badge-lesson-plans" class="badge badge-warning tabular-nums">1</span>
             </a>
-            <a href="/templates/admin_payments.html" class="admin-nav-btn">
+            <a href="/portal-admin/payments/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></svg>
                 <span>Payments</span>
               </span>
               <span id="admin-badge-payments" class="badge badge-warning tabular-nums">3</span>
             </a>
-            <a href="/templates/admin_groups.html" class="admin-nav-btn">
+            <a href="/portal-admin/groups/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
                 <span>Groups &amp; Teachers</span>
               </span>
             </a>
-            <a href="/templates/admin_inbox.html" class="admin-nav-btn">
+            <a href="/portal-admin/inbox/" class="admin-nav-btn">
               <span class="admin-nav-btn__left">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
                 <span>Inbox</span>
@@ -90,6 +73,7 @@
             <span style="font-size:11px;color:var(--on-surface-variant);">Academic Director</span>
           </div>
         </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-full logout-btn" style="margin-top:8px;">Sign out</button>
       </aside>
 
       <main class="admin-workspace">
@@ -108,10 +92,10 @@
         <div class="admin-main-grid">
           <section class="stack-md">
             <div class="filter-bar" role="group" aria-label="Lesson plan verification filter">
-              <button type="button" class="filter-tab is-active" data-lp-filter="all">All Lesson Plans</button>
-              <button type="button" class="filter-tab" data-lp-filter="Pending Admin Verification">Pending Verification</button>
-              <button type="button" class="filter-tab" data-lp-filter="Verified">Verified</button>
-              <button type="button" class="filter-tab" data-lp-filter="Revision Requested">Revision Requested</button>
+              <button type="button" class="filter-tab is-active" data-lp-filter="all">All</button>
+              <button type="button" class="filter-tab" data-lp-filter="pending">Pending Approval</button>
+              <button type="button" class="filter-tab" data-lp-filter="approved">Approved / Templates</button>
+              <button type="button" class="filter-tab" data-lp-filter="revision_requested">Revision Requested</button>
             </div>
 
             <div id="admin-lesson-plans-list" class="stack-sm"></div>
@@ -120,26 +104,15 @@
           <aside class="surface-card">
             <div class="stack-xs">
               <span class="badge badge-primary" style="align-self:flex-start;">Academic Director</span>
-              <h2 class="headline-sm">Create Lesson Plan (Admin)</h2>
-              <p style="font-size:12px;color:var(--on-surface-variant);">Plans created by Admin are automatically marked Verified and synced to the Teacher and Student portals.</p>
+              <h2 class="headline-sm">Create Official Template (Admin)</h2>
+              <p style="font-size:12px;color:var(--on-surface-variant);">Official templates are immediately available for teachers to use in their classes without waiting for approval.</p>
             </div>
 
             <form id="admin-lesson-plan-form" class="stack-sm">
               <label class="field-group">
-                <span class="field-label">Assign to Group or Personal Student</span>
-                <select id="admin-lp-target" class="input-control" required></select>
+                <span class="field-label">Template title</span>
+                <input id="admin-lp-unit" type="text" placeholder="e.g., Unit 5: Client Negotiations" class="input-control" required />
               </label>
-
-              <div class="two-col-mini">
-                <label class="field-group">
-                  <span class="field-label">Unit / Lesson title</span>
-                  <input id="admin-lp-unit" type="text" placeholder="e.g., Unit 5: Client Negotiations" class="input-control" required />
-                </label>
-                <label class="field-group">
-                  <span class="field-label">Scheduled date</span>
-                  <input id="admin-lp-date" type="text" value="Wed, Dec 16, 2026" class="input-control" required />
-                </label>
-              </div>
 
               <label class="field-group">
                 <span class="field-label">Learning objectives</span>
